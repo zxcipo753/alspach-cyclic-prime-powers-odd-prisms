@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Please cite the preprint when using its results or finite verification."
 title: "Hamilton decompositions on cyclic groups of prime-power order and on odd prisms"
-version: "1.0.0"
+version: "1.1.0"
 date-released: 2026-12-22
 authors: &authors
   - family-names: Wu
@@ -27,5 +27,5 @@ preferred-citation:
   title: "Hamilton decompositions on cyclic groups of prime-power order and on odd prisms"
   authors: *authors
   year: 2026
-  version: "1.0.0"
+  version: "1.1.0"
   url: "https://github.com/zxcipo753/alspach-cyclic-prime-powers-odd-prisms"

@@ -120,13 +120,22 @@ and for minimal triples in odd order \cite{L94}, then for minimal
 generating sets in odd order \cite{L96} and strongly minimal ones in
 even order \cite{L03}. The last condition requires
 \(2d\notin\langle D\setminus\{d\}\rangle\) for every representative
-\(d\) in the generating list \(D\). Wu and Peng \cite{WP} consider
-presentations in which at most one inverse pair or involution can be
-deleted while retaining generation. The prime-square case of
-Theorem~\ref{thm:A} follows from the stronger vertex-transitive result
-of Alspach, Bryant and Kreher \cite{ABK}. Their reflected zig-zag path supplies the two
-matchings in \sref{1.5}. For prime order each pair
-already gives a spanning cycle.
+\(d\) in the generating list \(D\). Wu and Peng \cite[Theorem~A]{WP}
+treat even valencies at least four with at most one individually dispensable
+mark. A mark represents one inverse pair or one involution and is dispensable
+if the other marks generate the group. On \(C_5\), for instance, the marks
+1 and 2 are both dispensable, although they cannot be deleted together.
+The square restoration theorem in the same paper \cite[Theorem~C]{WP}
+applies to prisms whose exterior quotient has a Hamilton decomposition
+and is sufficiently large relative to the valency. We compare the bounds
+in \sref{2}.
+
+At prime order each inverse pair already gives a spanning cycle. Li, Wang
+and Sun \cite{LWS} proved the result for connected abelian Cayley graphs
+of orders \(p^2\) and \(pq\) for odd primes \(p,q\). Alspach, Bryant and
+Kreher \cite{ABK} subsequently proved the stronger vertex-transitive
+result at prime-square order. Their reflected zig-zag path supplies the
+two matchings in \sref{1.5}.
 
 At higher prime powers a single unit generates the group, so every
 other pair can be dispensable. For example, on \(C_{p^k}\) take the
@@ -225,6 +234,8 @@ a time. Thus only the connectivity of the wire colour remains to prove. Since th
 disjoint original edges, it may be checked in a different order.
 
 \lead{Three strands}
+The cancellation and the argument on the six ends below are due to
+Peng and Wu \cite[Lemma~2.2]{PW8}.
 On three straight strands \(A,B,C\), successive switches on \(AB,BC,AB\) have the boundary
 effect of \(AB\) alone. There are caps on \(A,B\) at both banks. The strand at \(C\) returns
 on \(B\) at the middle cap, crosses the middle on \(A\), and follows the reverse pattern to
@@ -234,6 +245,7 @@ ends of the strip (Figure~\ref{fig:phases})
 \[
 (A_0B_0,B_1C_1,C_0A_1),\qquad(B_0C_0,A_1B_1,A_0C_1).
 \]
+
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[x=1.05cm,y=.58cm,line cap=round,thick]
@@ -259,7 +271,7 @@ ends of the strip (Figure~\ref{fig:phases})
 two paths with both ends on one side and one path crossing the strip.}
 \label{fig:phases}
 \end{figure}
-  If the three straight strands belonged to one tour, at least one pairing preserves a tour.
+If the three straight strands belonged to one tour, at least one pairing preserves a tour.
 Deleting the three strands leaves an exterior pairing of their ends. It avoids each
 \(Z_0Z_1\), since such a pair would close a strand into a separate circuit. Any two disjoint
 pairs, one from each displayed choice, force such a pair on the two remaining points. Two
@@ -370,16 +382,16 @@ For \(n=p^a\ge u\), allow sets of at most three target midpoints, no three congr
 distinctness in \(C_{27}\). These rules are preserved under affine changes by units.
 
 \begin{baselemma}
-Let \(n\ge u\) be as above. For any one unit, at most \(s\) further directions of orders at
-most \(t\), and any allowed set of targets, there is an HD respecting all targets of this
-set simultaneously.
+Let \(n\ge u\) be as above. For every simple list on \(C_n\) consisting of one unit
+and at most \(s\) further directions of orders at most \(t\), and for every allowed
+set of targets, there is an HD respecting all targets in the set simultaneously.
 \end{baselemma}
 We prove the lemma in \sref{1.3}.
 
-Call a list \emph{thin} if it has at most \(s\) directions of orders at most \(t\), and at
-most \(3+j\) of orders at most \(up^j\) for each \(j\ge0\) with \(up^j<n\). We claim that
-every generating thin list, and also every simple list with at least two units, admits such
-an HD.
+Call a simple list \emph{thin} if it has at most \(s\) directions of orders at most \(t\),
+and at most \(3+j\) of orders at most \(up^j\) for each \(j\ge0\) with \(up^j<n\).
+We claim that every generating simple list that is thin or has at least two units
+admits such an HD.
 
 \emph{Cost of retaining targets.} Scale a chosen unit to 1 and suppose the selected nonunits
 generate a subgroup of order \(h=up^j<n\), with index \(m=n/h\). Write them as \(mD\). In
@@ -546,8 +558,9 @@ each restriction and allow zero through six free slots after it. Six free slots 
 nonempty set by the three-transition test. Record the minimum number remaining.
 \item For each initial state \(A\), count terminal states \(B\) for which the following
 property fails. For \emph{every} bijection \(P\) back from the free list of \(B\) to that of
-\(A\), there is a four-transition walk from \(A\) to \(B\) has composite \(U\) with \(PU\)
-one cycle. Enumerate all permutations and take the union of successful bits over walks. One
+\(A\), there is a four-transition walk from \(A\) to \(B\) whose composite \(U\) makes
+\(PU\) a single cycle. The walk may depend on \(P\). Enumerate all permutations
+and take the union of successful bits over walks. One
 initial state per translation orbit suffices, since the bijections are unrestricted. The
 relation is symmetric by reversal and inversion.
 \end{enumerate}
@@ -699,6 +712,17 @@ both bits by any bijection at a repeated edge. There is at least one projected u
 For example, a link of bit~1 from cell \(x\) to cell \(y\) matches \((x,0)\) to \((y,1)\),
 \((x,1)\) to \((y,0)\), \((x,2)\) to \((y,3)\) and \((x,3)\) to \((y,2)\). A double lift
 adds the four wires of the bit-0 link between the same two cells.
+
+The two involutions span a subgroup \(C_2^2\) containing no other mark.
+The exterior quotient in the square restoration theorem of Wu and Peng
+\cite[Theorem~C]{WP} is precisely the graph of labelled links on the \(n\) cells.
+The prism has valency \(2(K+1)\). For \(K\ge2\) the theorem gives a physical HD
+if the quotient has an HD and \(n\ge24(K-1)\). For \(K=4\) it suffices that
+the quotient have an HD and \(n\ge64\).
+For example, let \(n\) be prime and take both lifts of every length.
+The natural cycles decompose the quotient, but \(K=n-1\) violates both
+size conditions. The folded contacts of \sref{2.1} handle this example.
+The lift for dense rows in \sref{4} also works beyond these bounds.
 
 A path through all cells with four wires at each step can be closed to a physical tour by
 giving it one square matching at each end, of opposite types. Indeed, on the four path names
@@ -1775,7 +1799,10 @@ the even subsets and preserves antipodes.
 For each of the \(2^{15}-\sum_{j=0}^4\binom{15}j=30,827\) even subsets \(D\), write
 \(g=\min_{d\in D}\gcd(64,d)\) and \(h=64/g\). Apply \S\ref{sec:6.1} to \(D/g\) and
 \S\ref{sec:6.2} to the unit 1 with these even lengths. Reconstruct the entire HD and check
-its inventory. For each \(0\le i<g/2\) fix in every even colour the lexicographically first
+its inventory. Whenever \code{tour} reads a cycle from its edges, start the word at
+vertex 0 and take its smaller neighbour first, using least nonnegative residues.
+This fixes the orientation independently of the order of the edges. Number the
+positions from 0. For each \(0\le i<g/2\) fix in every even colour the lexicographically first
 kept edge (write the smaller endpoint first) of sum \(T=2i+gj'\). This gives 30,856 row and
 index choices. The finite certificate \code{prove64} verifies the following statement for
 each choice and each of the 35 additional pairs, in total \emph{1,079,960} configurations.
@@ -1799,9 +1826,9 @@ intersection. Intersect these masks, starting with all 32 bits, separately for e
 additional pair and every forced choice. This certifies exactly the indices removed. For
 each forced choice and additional pair with any bits still set, take each such bit
 separately. Block one of its two vertices and find a disjoint packing with that vertex
-absent. All these tests succeed. The number of calls to this last search depends on witness
-selection. The proof requires that each such search succeed. Only a witnessed packing
-removes an obligation.
+absent. All these tests succeed. The number of cases reaching this last search is
+diagnostic and depends on witness selection. Only a witnessed packing removes an
+obligation.
 
 For the actual incoming unit choose the sign and \(i\) in \S\ref{sec:6.2}. In colour 1 fix
 one kept edge of the required odd sum. At least one of the two forced triples avoids that
@@ -1943,8 +1970,10 @@ The doubling is the one in \S\ref{sec:6.3} with
 L(x)=2x,\qquad R(x)=2S+u-2x\pmod{2h},
 \]
 for \(S\) even modulo \(h\). Each old label \(d\) is charged on an edge of sum \(S\) for
-even \(d\), of sum \(S+u\) for odd \(d\). Each charge has two antipodal choices. Its two
-physical copies have endpoint sums \(2S,2S+2u\) in some order. The marks on \(2d\) are in
+even \(d\), of sum \(S+u\) for odd \(d\). Each charge has two candidate edges in the
+ambient direction \(d\), interchanged by translation by \(h/2\). A donor tour
+constructed earlier need contain only one of them. The two physical copies of the
+chosen edge have endpoint sums \(2S,2S+2u\) in some order. The marks on \(2d\) are in
 the same physical layer by reflection. Their projections to that layer are independent of
 all other labels. We will choose the same charged edge in both copies, allowing different
 HDs when specified. The degree, tree and noncrossing calculations of \S\ref{sec:6.3} require
@@ -2402,15 +2431,15 @@ second at odd distance.
 
 \subsection{A finite packing in the even layer}\label{sec:10.2}
 
-Let \(D\) be a subset of \(2,4,\ldots,30\), in increasing order. Write \(g=\min_{d\in
+Let \(D\) be a nonempty subset of \(2,4,\ldots,30\), in increasing order. Write \(g=\min_{d\in
 D}\gcd(64,d)\). Use the particular seed of \S\S\ref{sec:6.1} and \ref{sec:7.2} for \(D/g\)
 on \(64/g\), with its two index values \(j,k\) in the order returned by \code{seed\_check}.
 The deterministic seed is the first successful multiplier and word choice specified there.
-The two following claims use the same seed. For the choices made by \code{own\_edge},
-represent endpoints by their least nonnegative residues, sort each pair in increasing order
-and use the lexicographically least eligible pair. This makes the choice independent of the
-iteration order of a set. All the HDs used as input to the tests are reconstructed and
-checked.
+Both tests reconstruct and check the input HDs from this same seed.
+As in \sref{7.2}, \code{tour} starts at 0 and takes the smaller neighbour first.
+We scan consecutive triples in increasing order of their starting positions in
+this word. For \code{own\_edge}, sort the two least nonnegative representatives
+of the endpoints and use the lexicographically least eligible pair.
 
 \lead{One intervening doubling} If \(|D|\ge3\), build the 64-row on \(D\cup\{1\}\) by
 \S\ref{sec:6.2}. For any \(0\le i<g/2\) mark in each even colour the particular edge of its
@@ -2446,18 +2475,19 @@ least two and contain no antipodes. For either test the lists for the remaining 
 the consecutive triples in their cyclic words off the marked edges, restricted in the second
 test to even vertices.
 
-Here is the common acceptance test \code{fill\_layer}. Form the allowed initial masks from
-the reserved vertices and disjoint translates of \(E\). One may discard any such mask that
-completes an antipodal pair through the reserved vertices. Start with all 32 obligations.
-Append one vertex-disjoint triple from each list, trying cyclic variations of list order,
-translating the initial set and varying the first candidate in each list. For a successful
+Here is the common acceptance test \code{fill\_layer}. Let \(F\) be the set of reserved
+vertices. The allowed initial masks represent \(F\cup(E+t)\) with \(F\cap(E+t)=\varnothing\).
+For the first 140 trials restrict to translates \(E+t\) also disjoint from \(F+32\)
+if any exist. Otherwise use all allowed masks. Start with all 32 obligations.
+Append one vertex-disjoint triple from each list, varying the translate, the cyclic
+order of the lists and the first candidate in each list. For a successful
 final mask \(U\), intersect the outstanding obligations with the low 32 bits of
 \(U\mathbin{\&}\lfloor U/2^{32}\rfloor\), where the operation is bitwise intersection. For
 each outstanding index after the first 140 trials, forbid one point of that pair, trying
-both choices and all permitted initial masks. Recurse on a shortest remaining list after
-removing the intersecting triples from every list. Accept an index only when the recursion
-fills all lists. A witness needs the indicated triples and disjointness only. No inference
-uses the success rate of the search.
+both choices and all allowed masks, including those passed over in the trials.
+At each recursive step remove the triples meeting occupied vertices, then branch
+on a shortest remaining list. Discharge the index only upon filling every list.
+The translate and the packing may depend on the specified antipodal pair.
 
 \subsection{Applying the tests when order 64 occurs}\label{sec:10.3}
 
@@ -2663,6 +2693,7 @@ at most
 \]
 Here the last two terms pay for cuts and for \(f\) and the kept edge respectively. This finishes the proof at 256.
 
+\clearpage
 \section{Completion of the proof and scope of verification}\label{sec:12}
 
 \begin{proof}[Conclusion of the proof of Theorem~\ref{thm:A}]
@@ -2749,6 +2780,12 @@ to every length by the induction in \sref{4.3}. A search for a packing
 need only exhibit one valid choice for each demand. No bound used in
 the proof is inferred from a search that failed to find a witness.
 
+The procedure \code{middle\_arithmetic} verifies disjointness of the
+fifteen progressions in \sref{11.2} by counting 45 distinct vertices.
+Its remaining tests check numerical substitutions in the estimates.
+The counts of excluded choices are justified by the arguments in
+\srefs{8}{11}.
+
 The additional checks have a different role. For example, the
 obstruction calculation in \sref{8.1} is tested for \(q=8,16,32\),
 including coincident projected starts. The 60 block reconstructions
@@ -2766,7 +2803,7 @@ no role in the induction. The computation is neither an enumeration
 of the large graphs nor a formal verification in a proof assistant.
 
 \bigskip
-\noindent\textbf{AI assistance disclosure.}\enspace The authors used Antigravity to assist with proof exploration, verification scripting, and manuscript preparation; the authors take full responsibility for all mathematical claims and errors.
+\noindent\textbf{Author contributions and use of AI.}\enspace Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
 
 \clearpage
 \begin{thebibliography}{99}
@@ -2809,6 +2846,11 @@ M.~Dean, Hamilton cycle decomposition of 6-regular circulants of odd order,
 C.~Fan, D.~R.~Lick and J.~Liu,
 Pseudo-cartesian product and Hamiltonian decompositions of Cayley graphs on abelian groups,
 \doi{10.1016/0012-365X(95)00035-U}{\emph{Discrete Math.} \textbf{158} (1996), nos.~1--3, 49--62}.
+
+\bibitem{LWS}
+H.~Z.~Li, J.~F.~Wang and L.~Sun,
+Hamiltonian decomposition of Cayley graphs of orders \(p^2\) and \(pq\),
+\doi{10.1007/BF02670967}{\emph{Acta Math. Appl. Sin. Engl. Ser.} \textbf{16} (2000), no.~1, 78--86}.
 
 \bibitem{L94}
 J.~Liu, Hamiltonian decompositions of Cayley graphs on Abelian groups,

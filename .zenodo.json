@@ -28,7 +28,7 @@
       }
     ],
     "publisher": "Zenodo",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "description": "<p>We prove two cases of Alspach's conjecture on Hamilton decompositions of abelian Cayley graphs. Every connected simple circulant of prime-power order and positive even valency decomposes into Hamilton cycles, including at every power of two. For every odd prime p and positive integer a, the prism over any connected simple odd-valent Cayley graph on the direct sum of a cyclic group of order p<sup>a</sup> and a group of order two also has a Hamilton decomposition. Single and double lifts of projected directions may occur together at every order.</p><p>In odd order a sequence of reflections controls the edges exchanged between cosets. For powers of two, two prescribed endpoint sums per cycle allow the construction to continue across an arbitrary sequence of missing orders. For prisms, disjoint paths and pairings of exposed ends route the remaining edges through four-vertex cells.</p>",
     "subjects": [
       {"subject": "Hamilton decompositions"},

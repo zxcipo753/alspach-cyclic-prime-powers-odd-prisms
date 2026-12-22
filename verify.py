@@ -50,6 +50,7 @@ def edges(w):
 
 
 def tour(n, C):
+    """Read an undirected cycle from 0 towards its smaller neighbour."""
     need(len(C) == n, "factor has the wrong edge count")
     A = [-1]*n
     B = [-1]*n
@@ -64,9 +65,10 @@ def tour(n, C):
         else:
             B[y] = x
     need(-1 not in B, "factor has a vertex of degree other than two")
-    x, t = 0, -1
-    w = []
-    while not w or x:
+    # The first step fixes all indexed triples, independently of edge order.
+    x, t = min(A[0], B[0]), 0
+    w = [0]
+    while x:
         w.append(x)
         x, t = (B[x] if A[x] == t else A[x]), x
     need(len(w) == n, "factor closes a proper circuit")
@@ -812,9 +814,6 @@ def prime_tests():
 SQ = ((0,1),(2,3),(0,2),(1,3))
 TYPES = tuple(frozenset(e) for e in SQ)
 PAR = (0,1,1,0)
-CLOSE = (((3,12,3),(1,2,15),(3,6,3),(3,10,3)),
-         ((3,12,3),(1,2,15),(1,4,15),(1,8,15)))
-SETS = SQ + ((0,3),(1,2))
 
 def routes(n, E, ports):
     adj = [[] for _ in range(n)]
@@ -2335,7 +2334,7 @@ def four_special():
         def words(A):
             if len(A)==g-1:yield A;return
             for d in (range(4) if not A else ((A[-1]+1)%4,(A[-1]-1)%4)):
-                if not A or A[-1]!=d:yield from words(A+[d])
+                yield from words(A+[d])
         for A in words([]):
             X=set();Y=set()
             for j,r in enumerate(A):
@@ -3189,8 +3188,12 @@ def fill_layer(A,res):
     # successful packing on which at least one of its two bits is zero.
     require(not res&(res>>32))
     todo=(1<<32)-1
-    P=[res|q for q in SHIFTS if not res&q and not (res|q)&((res|q)>>32)&(res|(res>>32))]
-    require(P)
+    allowed = [res | q for q in SHIFTS if not res & q]
+    require(allowed, "no translate avoids the reserved vertices")
+    # Prefer translates missing all antipodes of the reservations. A demand
+    # concerns just one pair, so this preference must never exclude a witness.
+    antipodes = rotmask(64, res, 32)
+    P = [u for u in allowed if not u & antipodes] or allowed
     length=len(A)
     for j in range(140):
         U=P[(j+j//(2*len(P)))%len(P)]
@@ -3218,7 +3221,7 @@ def fill_layer(A,res):
                 M.append(V)
             M.sort(key=len)
             return any(extend(M[1:],U|q)for q in M[0])
-        require(any(not bit&u and extend(A,bit|u)for u in P
+        require(any(not bit&u and extend(A,bit|u)for u in allowed
                    for bit in (1<<x,1<<(x+32))), (x,length,res))
     return 140
 
@@ -3226,6 +3229,7 @@ def fill_layer(A,res):
 def cap_test(W,S):
     Z=packs64(W,S)
     odd=Z.pop(1)
+    require(len(Z)>=3, "three distinct caps are required")
     A=[[q for q,_ in z]for z in Z.values()]
     U=0
     peak=0
@@ -3352,8 +3356,15 @@ def crowded_layer():
                                 break
                         else:break
                     else:
-                        V=U
-                        require(not (V&(V>>32)&target))
+                        # Reconstruct the occupied vertices from the edge tails
+                        # before using these edge masks in the intersection.
+                        occupied = holes
+                        for d, tails in zip(range(3,32,2), picks):
+                            vertices = tails | rotmask(64, tails, d)
+                            require(bin(tails).count("1") == 2 and bin(vertices).count("1") == 3)
+                            require(not occupied & vertices)
+                            occupied |= vertices
+                        require(occupied == U and not occupied & (occupied >> 32) & target)
                         seen=[v&e for v,e in zip(seen,picks)]
                         if not any(seen):break
                 else:raise AssertionError((j,k,l))
@@ -3362,9 +3373,12 @@ def crowded_layer():
 
 
 def middle_arithmetic():
+    # The fifteen progressions are a finite witness for Section 11.2.
     starts=(3,45,21,1,50,39,15,30,0,8,32,11,52,55,38)
     require(len({(x+j*d)%64 for d,x in zip(range(2,32,2),starts)
                 for j in range(3)})==45)
+    # Numerical cross-checks only. The counts of exclusions and the
+    # extension to unbounded exponents are proved in the paper.
     require(sum(2*(64//q)*2*(q//4)for q in (4,8,16,32))==256)
     require(256-(16-2)<4*64)
     # Section 8.3.  At b=8 there can be eleven block donors and
