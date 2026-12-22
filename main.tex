@@ -1,0 +1,2850 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,textwidth=6.30in,textheight=9.02in,headheight=15pt,headsep=17pt,footskip=27pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,enumitem}
+\usepackage{tikz}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{22,68,91}
+\definecolor{copper}{RGB}{142,65,32}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Hamilton decompositions on cyclic groups of prime-power order and on odd prisms},
+  pdfauthor={Peiwei Wu and Qian Peng},pdfdisplaydoctitle=true,
+  bookmarksnumbered=true,bookmarksopen=false}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\nouppercase{\rightmark}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\sectionmark}[1]{\markright{\thesection.\enspace #1}}
+\renewcommand{\subsectionmark}[1]{}
+\renewcommand{\thefootnote}{\arabic{footnote}}
+\setlist{leftmargin=1.9em,topsep=4pt,itemsep=3pt,parsep=0pt}
+\setlist[enumerate]{label=\textup{(\arabic*)}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{prop}{Proposition}
+\newtheorem{lem}[prop]{Lemma}
+\newtheorem{thm}[prop]{Theorem}
+\newtheorem*{baselemma}{Base lemma}
+\newcommand{\Cay}{\operatorname{Cay}}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\sref}[1]{\S\ref{sec:#1}}
+\newcommand{\srefs}[2]{\S\S\ref{sec:#1}--\ref{sec:#2}}
+\raggedbottom
+\clubpenalty=8500
+\widowpenalty=8500
+\displaywidowpenalty=8500
+\setlength{\emergencystretch}{1.5em}
+\title{\vspace{-2.4em}Hamilton decompositions on cyclic groups\\
+of prime-power order and on odd prisms}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 22, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that every connected simple circulant of prime-power order
+and positive even valency has a Hamilton decomposition. We also decompose
+the prism over every connected simple odd-valent Cayley graph on
+\(C_{p^a}\oplus C_2\) for every odd prime \(p\) and \(a\ge1\). In odd order we prescribe
+edges of the cycles by reflecting the matchings between successive
+cosets. For powers of two we retain two edges of each original length
+in a designated cycle. Their endpoint sums allow the construction to
+continue across arbitrarily many missing orders. The prism proof treats
+repeated projected lengths by routing paths through four-vertex cells.
+Finite certificates for the local constructions and the small orders
+form part of the proofs.
+\end{abstract}
+
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+\markright{Introduction}
+For a finite abelian group \(G\) and a set \(S=-S\subseteq G\setminus\{0\}\),
+write \(\Cay(G,S)\) for the simple graph in which \(x\) is adjacent to
+\(x+s\) for every \(s\in S\). A \emph{Hamilton decomposition} partitions
+the edges into spanning cycles. In a graph of valency \(2d\) there must
+be exactly \(d\) such cycles. Alspach's Research Problem~59
+\cite{Alspach} asks whether every connected Cayley graph of positive
+even valency on a finite abelian group has such a decomposition.
+
+Write \(C_n=\mathbb Z/n\mathbb Z\) and let \(\square\) denote the
+Cartesian product of graphs. We prove two cases of the conjecture.
+
+\begin{mainthm}[Cyclic prime powers]\label{thm:A}
+Let \(p\) be any prime, including \(2\), and let \(k\ge1\).
+Every connected simple Cayley graph of positive even valency on
+\(C_{p^k}\) has a Hamilton decomposition.
+\end{mainthm}
+
+\begin{mainthm}[Odd prisms]\label{thm:B}
+Let \(p\) be an odd prime and \(a\ge1\). If \(X\) is a connected simple
+odd-valent Cayley graph on \(C_{p^a}\oplus C_2\), then \(X\square K_2\)
+has a Hamilton decomposition.
+\end{mainthm}
+
+In Theorem~\ref{thm:B} the unique involution of the group of \(X\)
+belongs to the connection set. Over each nonzero pair \(\{\pm d\}\)
+in \(C_{p^a}\), one may use either or both of
+\(\{\pm(d,0)\}\) and \(\{\pm(d,1)\}\), or neither. Thus single and
+double lifts can occur together at every order, including \(p^a\).
+The graph decomposed is on \(4p^a\) vertices, with group
+\(C_{p^a}\oplus C_2\oplus C_2\). For instance, at \(p^a=9\), the
+involution together with the pairs represented by
+\((1,0),(1,1),(3,1)\) gives a graph of valency seven. Its prism has
+four Hamilton cycles in the decomposition.
+
+These results resolve the cyclic prime-power and the stated odd-prism
+cases of Alspach's 1984 conjecture, without exceptions in the prime or
+exponent. The conjecture remains open in general for noncyclic abelian
+groups and for cyclic groups whose order has several distinct prime
+divisors.
+
+\subsection*{Relation to previous work}
+There are two natural parameters, the valency and the structure of the
+connection set. Bermond, Favaron and Mah\'eo \cite{BFM} treated valency
+four. Fan, Lick and Liu \cite{FLL} gave a proof covering the missing
+cases by decomposing pseudo-Cartesian products of cycles. At valency
+six, Dean proved the result for circulants with a step of full order
+\cite{Dean06} and for connected circulants of odd order \cite{Dean07}.
+Westlund, Liu and Kreher \cite{WLK} proved it for all connected
+six-regular abelian Cayley graphs of odd order. Recent preprints
+\cite{PW6,PW8,WP10} treat the full valencies six, eight and ten.
+The abelian hypothesis matters even at valency six, as the
+counterexamples of Bryant and Dean \cite{BD} show.
+
+Liu proved results for generating steps of pairwise coprime orders
+and for minimal triples in odd order \cite{L94}, then for minimal
+generating sets in odd order \cite{L96} and strongly minimal ones in
+even order \cite{L03}. The last condition requires
+\(2d\notin\langle D\setminus\{d\}\rangle\) for every representative
+\(d\) in the generating list \(D\). Wu and Peng \cite{WP} consider
+presentations in which at most one inverse pair or involution can be
+deleted while retaining generation. The prime-square case of
+Theorem~\ref{thm:A} follows from the stronger vertex-transitive result
+of Alspach, Bryant and Kreher \cite{ABK}. Their reflected zig-zag path supplies the two
+matchings in \sref{1.5}. For prime order each pair
+already gives a spanning cycle.
+
+At higher prime powers a single unit generates the group, so every
+other pair can be dispensable. For example, on \(C_{p^k}\) take the
+step \(1\) and every nonzero noninvolutory pair divisible by \(p\).
+The latter edges stay inside \(p\) disjoint cosets. Each new Hamilton
+cycle has to visit all the cosets, using some of the edges of the
+one spanning cycle with which we started. Moreover, the same problem
+can recur inside a coset. This explains why control over the particular
+edges left in a cycle is useful. Our arguments use quotient cycles and
+switches between their lifts, in the setting of \cite{FLL,ACK}.
+We give all the constructions needed here. None of the decomposition
+theorems cited above is needed as an input.
+
+\subsection*{Guide to the proofs}
+The two parts of Theorem~\ref{thm:A} can be read separately after
+the elementary operations below. The dyadic part also uses the
+alternating path in \sref{1.5}. Theorem~\ref{thm:B} uses the
+odd-order result alone.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll r@{}}
+\toprule
+Problem & Sections & Main construction & Page\\
+\midrule
+Odd prime powers & \ref{sec:1} & Reflected matchings & \pageref{sec:1}\\
+Prisms & \ref{sec:2}--\ref{sec:5} & Lifts of cell cycles and paths & \pageref{sec:2}\\
+Powers of two & \ref{sec:6}--\ref{sec:7} & Two reserved edges per cycle & \pageref{sec:6}\\
+& \ref{sec:8}--\ref{sec:9} & Prescribed edges and disjoint triples & \pageref{sec:8}\\
+& \ref{sec:10}--\ref{sec:11} & The two intermediate heights & \pageref{sec:10}\\
+Conclusion & \ref{sec:12} & Induction and finite verification & \pageref{sec:12}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+The proof is computer-assisted. The program \code{verify.py} contains
+the finite data and checks them using integer arithmetic. At each use
+we give the range of the finite assertion and the reason it suffices.
+Section~\ref{sec:12} separates these assertions from tests of individual
+constructions.
+
+\section*{Directions, layers and switches}
+\phantomsection\addcontentsline{toc}{section}{Directions, layers and switches}
+\markright{Directions, layers and switches}
+We use a \emph{direction} \(d\) for the inverse pair \(\{d,-d\}\) when
+\(2d\ne0\). Choosing a sign gives one edge \(\{x,x+d\}\) for each
+positive tail \(x\). In \(C_n\) the \emph{length} is the representative
+in \(0<d<n/2\). An involution supplies just one matching. A simple
+list consists of nonzero directions distinct up to inversion.
+Intermediate lists may have repetitions, in which case parallel edge
+occurrences have distinct labels. A \emph{tour} is a spanning cycle,
+and we write HD for a Hamilton decomposition. A colour denotes one
+class of edges in a proposed decomposition. We check its degrees
+and its connectedness separately.
+
+Connectivity of a Cayley graph is equivalent to generation, by following
+sums of steps. In a cyclic group of prime-power order the nonunits form
+a proper subgroup. Hence a generating list contains a unit. The edges
+of a unit constitute its \emph{natural tour}. Multiplication by a unit,
+changes of signs of representatives and translations of vertex names
+transport decompositions.
+
+A \emph{strip} has \(m\) layers, indexed by \(0,\ldots,m-1\), with the same horizontal graph
+on \(h\) heights in each layer. We also call a layer a row or a column according to the
+orientation being used. At interface \(i\), join each vertex of layer \(i\) to the
+corresponding vertex of layer \(i+1\) by an edge called a \emph{wire}. The last interface,
+from \(m-1\) to 0, is the \emph{seam}. Here the height changes from \(x\) to \(x+\mu\) in
+\(C_h\). We call \(\mu\) the return and the other interfaces open. For \(\mu=1\) the map
+\((i,x)\mapsto i+mx\) realizes the wires as direction 1 in \(C_{mh}\). A generating return
+is a unit in \(C_h\), so scaling heights reduces it to 1.
+
+This description also applies to a tour in a quotient. Each edge occurrence of the tour
+represents a translation matching between cosets of the kernel. Follow its steps with signs
+starting at a chosen representative, using the partial sums as origins of successive cosets.
+This straightens all but the last matching, whose displacement is the sum of the signed
+steps, measured in the kernel. Different quotient tours can use different origins if each
+internal direction is allotted in full to just one of them. Translation preserves the graph
+of that direction. Even for parallel occurrences the wire inventories are disjoint.
+
+\lead{The switch}
+At an open interface, a switch on a horizontal edge \(xy\) exchanges its copies in the
+adjacent layers with the wires at \(x,y\). We call the two horizontal edges received by the
+wire colour \emph{caps}. Each vertex keeps its degree in both colours. Cutting an edge on
+each of two separate cycles and joining corresponding ends merges the cycles. In a directed
+cycle, cutting two edges and joining tails to tails and heads to heads preserves one circuit
+by reversing one of the intervening arcs. Several such pairs work if no two pairs interlace
+in the cyclic edge order. Reversing one arc leaves the other pairs codirected and
+noninterlacing.
+
+Suppose each layer has an HD and each open interface has a matching meeting each tour
+exactly once in each of its two layers. Consecutive matchings must have no common edge.
+Propagate the tour names along the path of layers by matching the owners of each selected
+edge. The switches are edge-disjoint, and each horizontal colour attaches one fresh cycle at
+a time. Thus only the connectivity of the wire colour remains to prove. Since the trades use
+disjoint original edges, it may be checked in a different order.
+
+\lead{Three strands}
+On three straight strands \(A,B,C\), successive switches on \(AB,BC,AB\) have the boundary
+effect of \(AB\) alone. There are caps on \(A,B\) at both banks. The strand at \(C\) returns
+on \(B\) at the middle cap, crosses the middle on \(A\), and follows the reverse pattern to
+leave on \(C\). No component is lost. Thus a positive even number of alternating switches
+gives one of the following two pairings, where the subscripts indicate the banks at the two
+ends of the strip (Figure~\ref{fig:phases})
+\[
+(A_0B_0,B_1C_1,C_0A_1),\qquad(B_0C_0,A_1B_1,A_0C_1).
+\]
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=.58cm,line cap=round,thick]
+\foreach \a/\h/\c in {0/2/0, 1/1/1, 2/0/2}{
+  \node[left] at (0,\h) {\(\ifcase\a A\or B\or C\fi_0\)};
+  \node[right] at (3.2,\h) {\(\ifcase\a A\or B\or C\fi_1\)};
+  \node[left] at (6,\h) {\(\ifcase\a A\or B\or C\fi_0\)};
+  \node[right] at (9.2,\h) {\(\ifcase\a A\or B\or C\fi_1\)};
+  \foreach \x in {0,3.2,6,9.2} \fill (\x,\h) circle (1.6pt);
+}
+\draw[copper] (0,2) -- (.38,2) to[out=0,in=0] (.38,1) -- (0,1);
+\draw[copper] (3.2,1) -- (2.82,1) to[out=180,in=180] (2.82,0) -- (3.2,0);
+\draw[ink] (0,0) -- (1.85,0) to[out=0,in=0] (1.85,1)
+ -- (1.35,1) to[out=180,in=180] (1.35,2) -- (3.2,2);
+\draw[copper] (6,0) -- (6.38,0) to[out=0,in=0] (6.38,1) -- (6,1);
+\draw[copper] (9.2,1) -- (8.82,1) to[out=180,in=180] (8.82,2) -- (9.2,2);
+\draw[ink] (6,2) -- (7.85,2) to[out=0,in=0] (7.85,1)
+ -- (7.35,1) to[out=180,in=180] (7.35,0) -- (9.2,0);
+\node[below] at (1.6,-.45) {\small \(AB\) followed by \(BC\)};
+\node[below] at (7.6,-.45) {\small \(BC\) followed by \(AB\)};
+\end{tikzpicture}
+\caption{The two possible pairings of the six ends. Each diagram has
+two paths with both ends on one side and one path crossing the strip.}
+\label{fig:phases}
+\end{figure}
+  If the three straight strands belonged to one tour, at least one pairing preserves a tour.
+Deleting the three strands leaves an exterior pairing of their ends. It avoids each
+\(Z_0Z_1\), since such a pair would close a strand into a separate circuit. Any two disjoint
+pairs, one from each displayed choice, force such a pair on the two remaining points. Two
+perfect matchings on six points give one circuit exactly when they share no pair. In
+particular when \(m\) is odd and the wire colour is initially one tour, a disjoint
+three-vertex path per horizontal tour suffices. Alternate the two edges of each path on the
+\(m-1\) interfaces, deciding its phase after the earlier paths. Such paths exist for any
+\(t\) horizontal tours if \(h>9(t-1)\), since three forbidden vertices exclude at most nine
+starts in the next tour.
+\lead{One horizontal unit and arbitrary return}
+For odd \(m,h\ge3\), any return, and just one horizontal unit, the strip has an HD.
+Normalize the horizontal step to 1. The wire circuits are indexed by residues modulo
+\(c=\gcd(h,\mu)\). For \(c=1\) use the preceding calculation. Otherwise switch on \(j,j+1\),
+\(0\le j\le c-2\), at interface \(j\bmod2\). These switches merge the \(c\) wire circuits in
+a path. In the other colour the first three layers now form one cycle. Indeed reading in
+increasing height gives the even alternation on the three layer names, closed by the three
+untouched complementary arcs. For the remaining interfaces \(2,\ldots,m-2\) alternate the
+starts \(c-1,c-2\), beginning with \(c-1\). These switches attach fresh layers. In the wire
+colour the last original switch at interface 1 with start \(c-2\) and this suffix reduce to
+that original switch by the three-strand calculation. The height names \(c-2,c-1,c\) are
+distinct modulo \(h\), also when \(c=h\).
+
+\section{Odd prime powers}\label{sec:1}
+
+\begin{prop}[Odd strips]\label{prop:strip}
+For every odd prime \(p\), every \(a\ge1\), every odd \(m\ge3\) and every simple list on
+\(C_{p^a}\), possibly empty or nongenerating, the strip with generating return has an HD.
+Consequently every connected simple Cayley graph of positive degree on a cyclic odd prime
+power has an HD.
+\end{prop}
+Here \(p\) need not divide the period \(m\). For instance, a row on \(C_9\) with steps
+\(1,3\) and period five gives a graph on \(C_{45}\) with steps \(1,5,15\). In lifting a
+quotient cycle the period is its length. Allowing all odd periods lets us change quotients
+during the induction.
+
+We first prove a prescription result at the primes \(3,5,7\). The point of the prescriptions
+is that the decompositions used in consecutive layers may be different. A desired matching
+only needs to meet each tour once. This will allow two units to handle a whole dense
+subgroup. The one-unit case will then be reached by changing the quotient.
+
+\subsection{A sequence of reflections}\label{sec:1.1}
+
+For odd \(h\), write
+\[
+M_c(D)=\{\{c-d/2,c+d/2\}:d\in D\}.
+\]
+These pairs are disjoint for a simple list. An HD respects \(c\) if this matching meets
+every tour once. The name of the tour containing a particular length may vary with \(c\).
+
+Let \(L=2^b\) be the smallest power of two at least \(m-1\). Reverse the \(b\) binary digits
+of \(0,1,\ldots,m-2\) and sort the resulting phases as \(q_0<\cdots<q_{m-2}\). For seam
+translation 1 prescribe at interface \(i\)
+\begin{equation}\label{eq:1}
+M_{c_i}(D),\qquad c_i=z-q_i/L.
+\end{equation}
+The free offset \(z\) is in \(C_h\). Consecutive centres differ by a unit since all even
+phases occur and the gaps are one or two. Each new phase \(q\) in the original
+digit-reversal order preserves the set of preceding phases by reflection \(r\mapsto2q-r\pmod
+L\). Indeed decompose the integer prefix before its index into aligned binary blocks
+according to the decreasing nonzero bits of that index. Each block of size \(2^i\) lies in
+the same aligned block of size \(2^{i+1}\) as the new index. Its reversals form a whole
+residue class modulo \(2^{b-i}\), agreeing with \(q\) modulo \(2^{b-i-1}\), as required.
+
+For example, at \(m=7\) the phases in order of construction are \(0,4,2,6,1,5\), whereas
+the six interfaces carry them in the order \(0,1,2,4,5,6\). Just before phase 1 the earlier
+phases are all the even residues modulo eight. Reflection about 1 permutes them.
+If each layer respects the incident centres, the switches give an HD. To see why the wire
+colour stays connected, regard each wire on an open interface as a short directed interval
+with a start and an end. Follow the intervals in phase order at each height, then at the
+next height. Suppress the arcs between them, keeping their two ends separate even for
+adjacent edges. A switch removes two intervals and pairs their starts and their ends. This
+calculation preserves the circuit count, since each suppressed arc represents its original
+path, of possibly zero length.
+
+Perform the switches phase by phase in digit-reversal order. For the next phase \(q\), keep
+only the positions of earlier phases and this phase, suppressing the other straight
+passages. The reflection
+\[
+(r,x)\longmapsto (2q-r,2c(q)-x),\qquad
+(r+L,x)\sim(r,x+1),\qquad c(r)=z-r/L
+\]
+reverses the circular order and interchanges start and end conventions. If \(2q-r=r'+jL\),
+the new centre is \(2c(q)-c(r)+j=c(r')\). The earlier switches are therefore invariant as a
+set. The uncut interval at \((q,c(q))\) is reversed, so the reflection reverses traversal of
+the current single circuit. The two cuts of any pair of this phase are exchanged and hence
+codirected. Their switch keeps one circuit and preserves the reflection and the fixed
+interval. This proves the assertion successively for every pair and phase.
+
+\subsection{The small-prime prescription}\label{sec:1.2}
+
+Use the following constants.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}crrr@{}}
+\toprule
+\(p\) & \(t\) & \(u=pt\) & \(s\)\\
+\midrule
+3 & 9 & 27 & 2\\
+5 & 5 & 25 & 1\\
+7 & 7 & 49 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For \(n=p^a\ge u\), allow sets of at most three target midpoints, no three congruent modulo
+\(p\) and all distinct modulo \(p^2\). At \(n=27\) omit the last condition, retaining
+distinctness in \(C_{27}\). These rules are preserved under affine changes by units.
+
+\begin{baselemma}
+Let \(n\ge u\) be as above. For any one unit, at most \(s\) further directions of orders at
+most \(t\), and any allowed set of targets, there is an HD respecting all targets of this
+set simultaneously.
+\end{baselemma}
+We prove the lemma in \sref{1.3}.
+
+Call a list \emph{thin} if it has at most \(s\) directions of orders at most \(t\), and at
+most \(3+j\) of orders at most \(up^j\) for each \(j\ge0\) with \(up^j<n\). We claim that
+every generating thin list, and also every simple list with at least two units, admits such
+an HD.
+
+\emph{Cost of retaining targets.} Scale a chosen unit to 1 and suppose the selected nonunits
+generate a subgroup of order \(h=up^j<n\), with index \(m=n/h\). Write them as \(mD\). In
+the coordinates \(i+mx\) the horizontal edges of midpoint \(i+my\) all lie in layer \(i\),
+at inner midpoint \(y\). Include \(y\) among that layer's targets. Also include the one or
+two incident centres from \eqref{eq:1}.
+
+\begin{itemize}
+\item If all target layers differ, arrange by translation that a specified target unit edge
+is on the seam, when any target exists. There are at most six comparisons between inherited
+and incident centres and at most two unit edges at risk.
+\item If two targets are in one layer, make it layer zero. There are at most four
+comparisons and three unit edges at risk. Necessarily \(m=p\) since \(n>u\) and the targets
+differ modulo \(p^2\). The two inherited heights differ by a unit.
+\end{itemize}
+
+In either case a triple of inner targets includes two with unit difference, and the
+inherited or incident pairs already meet the distinctness condition. Each comparison forbids
+\(\lambda=1\) offsets at \(h=27\), and \(\lambda=h/p^2\) otherwise. This ensures the inner
+targets are allowed and their inherited edges are untouched. If an at-risk unit edge starts
+at \(i+mx\), it is cut precisely for the unsigned direction
+\begin{equation}\label{eq:2}
+\pm 2(x-c_i)\in D.
+\end{equation}
+Each direction costs at most two offsets for that edge. Conversely, for a fixed offset each
+edge puts at most one direction at risk. With all these conflicts avoided the retained
+horizontal edges at each target still represent all the horizontal colours, even after the
+relabellings. The unit edge represents the remaining colour.
+The division by two in the matching \(M_c\) is used only in odd order. For the wire test,
+its two endpoints must be free of the matching, one in each of the two adjacent copies. In
+the common height coordinates both have height \(x\), giving the single test \eqref{eq:2}.
+
+First prove the claim for thin lists by induction on order. Retain one unit, leaving the
+others as natural tours, and use the base lemma for the small orders. Otherwise for
+\((I,e)=(6,2),(4,3)\) the cost satisfies
+\[
+I\lambda+2e(3+j)<h.
+\]
+At the three initial \(h\)'s these costs are 18 and 22. At 81 for \(p=3\) they are 70 and
+60. From these starts \(h,\lambda\) grow by the factor \(p\) and the linear term grows more
+slowly. Apply induction in each layer, since directions retain their orders in the subgroup.
+
+Next induct on order for the two-unit assertion, keeping two units and setting any further
+ones aside. If no proper order \(h\ge u\) occurs twice, split the directions of orders at
+most \(t\) into two lists of at most \(s\) each. This works since \((t-1)/2\le2s\). Put the
+higher nonunits in the second list. With one unit each these lists are thin.
+
+Otherwise take the largest such repeated order \(h=up^j\). Initially give all nonunits of
+order at most \(h\) to the first unit, the rest to the second. Reserve two directions of
+order \(h\) for the first unit. Choose the offset for the first unit avoiding the
+comparisons, risks to the two reserved directions, and simultaneous risks to two directions
+of order at most \(t\). The last condition costs at most \(t\) offsets. Indeed for each edge
+the element \(2(x-c_i)\) in \eqref{eq:2} lies in the order-\(t\) subgroup on just one coset
+of offsets. With three edges at risk, two come from the repeated layer, and lie on the same
+interface with starting heights differing by a unit. Their two cosets are disjoint, so the
+third coset can coincide with at most one. The full bound is
+\[
+I\lambda+4e+t<h .
+\]
+At 27 the two values are 23 and 25, at 25 they are 19 and 21, at 49 they are 21 and 23, and
+at 81 for three they are 71 and 57. Scaling proves the rest.
+
+Pass all actual risks \eqref{eq:2} to the second unit. There are at most three and at most
+one has order at most \(t\). The first part now admits the prescribed layer decompositions
+by the smaller two-unit assertion. The second part is thin, since through order \(up^i<n\)
+it has at most \(3+\max(0,i-j)\) nonunits. These edge-disjoint HDs together respect the
+targets. This proves the claim.
+
+\subsection{Proof of the base lemma}\label{sec:1.3}
+
+Normalize the unit to 1. With further directions write \(n=mh\) where \(h\) is their largest
+order. Thus \(h\in\{3,5,7,9\}\) and the directions are \(mD\) for a generating list on
+\(C_h\).
+
+\lead{Short periods} The pairs \((m,h)\) are \((9,3),(5,5),(7,7),(3,9),(9,9)\). The table
+\code{SHORT} in the verifier is decoded as follows. For each generating subset of
+\(1,\ldots,\lfloor h/2\rfloor\) of size one or two within the stated limit, number the edges
+by direction then positive tail, starting from zero. List the Hamilton cycles by extending a
+path from zero in increasing order of the next vertex, keeping the orientation with smaller
+first than last edge index. Recursively cover the least unused edge by a disjoint cycle in
+that order. List all matchings of size \(|D|\) in lexicographic edge-index order, retaining
+those meeting each cycle once in some such HD. Each record consists of the indices of
+\(m-1\) matchings and \(m\) HDs. Perform the switches and check the resulting tours and all
+positive tails. Compute the respected set \(R\) by the colours occurring at each midpoint.
+For every
+\[
+1\le a\le b\le n-a-b,\qquad p\nmid a\ \text{or}\ p\nmid b,
+\]
+verify that some record has \(x,x+a+b\in R\) and at least one of \(x+a,x+b\in R\) for a
+common \(x\). Translation and reversal realize all permutations of the three circular gaps,
+and smaller sets extend to these triples. The check covers 27 lists with periods, 167
+records and 6,190 gap tests.
+
+\lead{Long periods with one inner direction} In the remaining one-direction cases \(h\mid
+m\) and \(m\ge25\). Index the open interfaces by \(r=2i+1\bmod m\), represented in
+\(0,\ldots,m-2\). Put \(v=\pm d\) for \(D=\{d\}\). Cut the two unit edges with doubled
+midpoints
+\[
+r+m(y_r\pm v).
+\]
+They start \(mv\) apart and trade for horizontal edges of doubled midpoints
+\(r-1+my_r,r+1+my_r\). Use \(y_r=rv\) except at \(0,1,2,m-3,m-2\), in that order, with sign
+and exceptions from \code{LONG}. For \(4\le q<m-4\) a unit edge of doubled midpoint \(q+my\)
+changes colour exactly at \(y=qv\pm v\). Its horizontal companion changes exactly at
+\(y=y_{q-1},y_{q+1}\), the same two values. Each such midpoint is respected. At most three
+target addresses leave a cyclic interval of at least \(\lceil m/3\rceil-1\ge8\) unused
+addresses, so an overall translation suffices.
+
+For the finite reduction read first \(1,3,\ldots,m-2\), then \(0,2,\ldots,m-3\). In each
+unexceptional run the cut pairs advance by one step \(v\), since their starting heights are
+\[
+(y_r-v+(r-2i-1)/m)/2\pmod h.
+\]
+With consecutive pairs \(a,a+v\) and \(a+v,a+2v\), the free incoming height \(a+2v\) reaches
+\(a\) via the two caps. All other free positions pass straight, without a hidden component.
+On lists of the \(h-2\) free heights starting just after each deleted pair in cyclic
+\(v\)-order, this rotates by one place. Increasing \(m\) by \(2h(h-2)\) inserts \(h(h-2)\)
+steps in each run, restoring the cap and free list and leaving the exceptional positions
+unchanged in phase. Both runs are nonempty already at \(m=3h\). The verifier uses
+\(3h,5h,\ldots,3h+2h(h-3)\), a complete period among odd multiples of \(h\), and each
+representative one period later. It checks both cycles, adjacent cuts, the inventory and
+every claimed interior midpoint in 86 constructions. This proves the unbounded statement.
+
+\lead{Long periods with two inner directions} Here \(h=7,m\ge49\) or \(h=9,m\ge27\).
+Multiplication by a unit reduces the row to one of the following three types, since the
+three unsigned units in each group form one orbit, as do their two-element subsets. At nine
+the other class is fixed. Allow an arbitrary seam translation after this change of frame.
+
+A state is a two-edge matching from the same enumeration. A row transition \(A\to B\)
+requires a common row HD meeting each matching once per tour and a union of even-length
+paths (isolated points allowed). To test the latter, start at each incoming height free of
+\(A\), follow a \(B\)-edge and then an \(A\)-edge as long as possible, and require a free
+exit and exactly two total traversals of \(A\)-edges over all starts. This excludes doubled
+edges and interior circuits. It gives a bijection of sorted free lists, precisely the wire
+colour's passage through the row.
+
+In cyclic slot order, rows have slot \(2i\), interfaces \(2i+1\). Each target \(x\)
+restricts the two slots of residue \(2x\bmod m\). In a row require the common HD also to
+respect the target height and neither matching to use its centred edges. At an interface
+require the target unit wire's height to be free. Different targets have distinct addresses
+by the square-residue rule. Changing origins translates all heights together.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\(h,D\) & HDs & States & Transitions & Min. reachable & Max. exceptions\\
+\midrule
+\(7,\{1,2\}\) & 8 & 49 & 910 & 12 & 0\\
+\(9,\{1,2\}\) & 10 & 99 & 2394 & 38 & 2\\
+\(9,\{1,3\}\) & 18 & 99 & 2358 & 39 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here is the precise finite test in \code{tiles}.
+
+\begin{enumerate}
+\item For every ordered pair of states there is a walk of length three using unrestricted transitions.
+\item From the full set with either starting slot type, follow any alternating sequence of
+slots with at most three restrictions. For a row take all permitted successors, and for an
+interface intersect with the states free at the specified height. Branch over all heights at
+each restriction and allow zero through six free slots after it. Six free slots reset a
+nonempty set by the three-transition test. Record the minimum number remaining.
+\item For each initial state \(A\), count terminal states \(B\) for which the following
+property fails. For \emph{every} bijection \(P\) back from the free list of \(B\) to that of
+\(A\), there is a four-transition walk from \(A\) to \(B\) has composite \(U\) with \(PU\)
+one cycle. Enumerate all permutations and take the union of successful bits over walks. One
+initial state per translation orbit suffices, since the bijections are unrestricted. The
+relation is symmetric by reversal and inversion.
+\end{enumerate}
+
+There are nine consecutive unrestricted residues. At \(m=27\) failure would require three
+gaps of nine, contrary to distinctness modulo nine. For the larger periods the pigeonhole
+bound suffices. One copy of this interval has five rows and four interfaces, the other four
+rows and five interfaces. Reserve the former. Each intervening arc has at most three
+restrictions. Start with the full set at one side of the reserved interval, pass the first
+arc and fix a successful path including its initial state. The four free rows reset the set.
+The second arc leaves more terminal states than the number of exceptions relative to the
+fixed initial state. Choose a successful one and fix the intervening walk. Its free-list
+passage, including the change of frame, is a particular bijection \(P\).
+
+Leave one of the four reserved interfaces as the uncut seam and use three matchings on the
+others. The five rows implement the four transitions of the permutation test. In fact the
+two rows on either side of the seam each have just one incident matching. Across the intact
+wires their two sets of caps implement a single transition, with one bank translated into
+the other's frame. The other three rows implement the other transitions. The seam may be
+placed here by moving the origins along the strip. Thus every wire path is covered and the
+wire colour closes in one circuit. The horizontal colours join along the open path as
+before. This proves the base lemma.
+
+\subsection{Removing the last unit-count restriction}\label{sec:1.4}
+
+For \(p=3,5,7\) the row with at least two units now respects any incident requests in
+\eqref{eq:1}. At orders below \(u\) the only nontrivial case is 9. Keep one unit, scale to 1
+and handle \(1,3\). The tours
+\[
+(0,1,2,5,6,3,4,7,8),\quad(0,3,2,8,5,4,1,7,6)
+\]
+respect \(0,3,4,5,6\). The set of differences of these five points is all of \(C_9\) since
+any two five-subsets intersect. Translate for any pair of requests and keep extra units
+natural.
+
+Induct on the number of internal directions of the strip. The empty case is the wire tour.
+If the directions generate a subgroup of smaller order \(h_0\) than \(h\), rewrite the same
+normalized circulant with period \(mh/h_0\), height \(h_0\), return 1. This changes no
+edges. When all directions are units or at least two are units, apply \eqref{eq:1} and the
+preceding prescriptions.
+
+Suppose the row has a unique unit \(v\) and the others generate a subgroup of order \(k<h\).
+Put \(q=h/k\) and project the whole graph onto \(C_{mq}\). Its exterior steps are 1 and
+\(mv\), with the latter read modulo \(mq\). In the \(m\) layers of height \(q\), use the
+alternating three-strand choice on the unit row cycle \(v\). This gives two quotient tours.
+The joined row tour has return \(\pm v\) in \(C_k\). Indeed choose alternating orientations
+on the successive rows. At every join the removed signed \(mv\)-edges cancel, as do the two
+inserted wires, and the odd number of rows leaves the signed displacement of one row, \(\pm
+qmv\). Division by \(mq\) gives the asserted return, a unit because \(p\mid q\).
+
+Give one direction generating \(C_k\) to the other quotient tour. Such a direction exists
+since subgroup orders form a chain. This part decomposes by the arbitrary-return
+one-direction calculation in the preliminaries. The joined row tour gets all remaining
+internal directions, with generating return and strictly fewer directions. Induction applies
+even if these now span a smaller subgroup. This argument does not require both quotient
+tours to have generating return.
+
+\subsection{The reflected zig-zag path and the larger odd primes}\label{sec:1.5}
+
+We use the reflected zig-zag path of Alspach, Bryant and Kreher \cite[Fig.~5 and the
+construction preceding Theorem~4.2]{ABK}. They split this path into two matchings and use
+it in a strip for circulants of order \(p^2\). We give the rank calculation for both
+parities of the period. It will allow us to protect prescribed edges inside a row and to
+reuse the path at successive subgroup orders.
+
+The construction works for all \(m\ge2\) with generating return normalized to 1, at either
+parity of \(h\). For distinct lengths \(h/2>d_1>\cdots>d_t>0\), put
+\[
+z_0=0,\qquad z_i=z_{i-1}+(-1)^{i-1}d_i,\qquad
+P=(-z_t,\ldots,-z_1,0,z_1,\ldots,z_t).
+\]
+The intervals on the positive arm nest, since each step back is strictly shorter. Even
+indices increase, odd ones decrease, and all positive indices give different positive values
+at most \(d_1\). Thus the path is simple. Split its edges alternately into \(A,B\), putting
+\(-z_1,0\) in \(A\). Reflection in zero exchanges the two occurrences of each length, one
+per matching. Use \(A,B,A,\ldots\) on the open interfaces. This works whenever both
+matchings meet each horizontal tour once in a common HD.
+
+Call the heights on \(P\) active. At each open interface just one active wire runs
+straight, at the endpoint missed by the matching. At an intermediate layer the two sets of
+caps form \(P\), linking the missed endpoints. Thus the only remaining issue is the pairing
+across the seam. The inactive wires take each active height in the last layer to its next
+active height in the first layer. They cannot form a separate circuit since the return
+generates.
+
+Write \(\rho\) for the increasing cyclic rank on the \(N=2t+1\) active heights, starting at zero. Nesting gives
+\[
+ \rho(z_{2j})=j,\qquad \rho(z_{2j+1})=t-j,\qquad
+ \rho(-z_i)=-\rho(z_i)\pmod N .
+\]
+Consequently \(A,B\) are the two reflections of rank sums \(t+1,t\), respectively, each
+omitting its fixed point. For odd \(t\) the matching \(A\) misses \(z_t\), and for even
+\(t\) it misses \(-z_t\). The other endpoint is missed by \(B\). Transport the last
+matching across the seam. Both ends of each pair advance one rank, so the sum increases by
+two. The last matching is \(B\) for odd \(m\) and \(A\) for even \(m\). The two sums after
+transport therefore differ by one or two, respectively. Either difference generates
+\(C_N\), since \(N\) is odd. The product of the reflections is the corresponding
+translation. Their union is connected, with just two vertices of degree one, so is a path.
+The straight wires and the intervening copies of \(P\) join these endpoints to close a
+tour. This also covers \(m=2\).
+
+In particular a unit on \(C_N\) can serve a simple block of directions of common order
+\(q<N\), \(q\ge3\). Normalize the unit, put \(m=N/q\) and use the natural cycles of the
+divided lengths. One designated edge of the unit can be placed on the seam by translating
+the origin. For \(\ell\) directions, a further protected unit edge excludes at most
+\(2\ell\) translations of \(P\) in \(C_q\). Each required edge of a horizontal label
+excludes at most two translations since its layer sees at most two cuts of that label. This
+count applies to ordinary directions because no nonzero translation stabilizes an unordered
+non-antipodal pair. Thus two arbitrary edges per label, including the unit, can be retained
+in their own tours if \(6\ell<q\).
+
+To finish Proposition~\ref{prop:strip} for \(p\ge11\), again shrink to the subgroup
+generated by the internal list and argue by induction on its order \(h=p^b\). With \(t\)
+directions, if \(h>9(t-1)\), decompose the row by induction (a generating row has a unit,
+the other units are natural and its nonunits live in a smaller strip height). Apply the
+disjoint three-vertex paths from the preliminaries. Otherwise there are at least
+\[
+\lceil h/9\rceil+1-(h/p-1)/2
+\]
+units since the proper subgroup has at most \((h/p-1)/2\) lengths. At \(b=1\) all directions
+generate. At \(b\ge2\) this bound exceeds \(5(b-1)\), since \(h(1/9-1/22)>5(b-1)\) already
+at \(11^2\) and persists by multiplication. Group the directions of each proper order \(q\)
+into blocks of size at most \(\lfloor(q-1)/6\rfloor\). At most five blocks suffice per
+order, by writing \(q-1=6k+r\) with \(k\ge1\), \(r=0,2,4\). Give each block a different
+unit. Use the preceding prescription to retain both edges of each label of the desired path
+\(P\) on \(C_h\). Unused units keep their natural cycles. The outer strip now follows from
+the path construction. This completes the strip assertion at every odd prime. On a cyclic
+odd prime power, keep one unit, set aside every other unit, and use the strip with the
+nonunits on the subgroup they generate. This proves Theorem~\ref{thm:A} for odd \(p\).
+\hfill\(\square\)
+
+\section{Prisms and orders on the cells}\label{sec:2}
+
+We now turn to Theorem~\ref{thm:B}. There are two ways to view a cycle after projection. At
+the level of the quotient we can arrange the cells in a cyclic order. In the prism each
+step of that order is a matching of four edges. We call the vertices, edges and tours in
+the latter graph \emph{physical} to distinguish them from their projections.
+Write \(n=p^a\), with \(p\) odd. The unique interior involution is present by parity.
+Identify its two ends and their two copies on the other sheet as a cell. In each cell number
+the four vertices by two bits, adding by bitwise exclusive or, denoted by \(\oplus\). The
+low bit chooses the interior vertex, the high bit the sheet. The two involutions give a
+square in each cell, with perfect matchings of types \(X=1,Y=2\). Every other direction is
+an unsigned step on the \(n\) cells with a bit 0 or 1. A link of bit \(e\) gives four wires
+\(z\mapsto z\oplus e\) between two cells. Each projected direction occurs at most twice,
+with different bits if twice. We may repartition the labelled links on the cells, restoring
+both bits by any bijection at a repeated edge. There is at least one projected unit. Write
+\(K\) for the number of occurrences, \(u\) for the number of unit occurrences. We seek
+\(K+1\) physical tours.
+For example, a link of bit~1 from cell \(x\) to cell \(y\) matches \((x,0)\) to \((y,1)\),
+\((x,1)\) to \((y,0)\), \((x,2)\) to \((y,3)\) and \((x,3)\) to \((y,2)\). A double lift
+adds the four wires of the bit-0 link between the same two cells.
+
+A path through all cells with four wires at each step can be closed to a physical tour by
+giving it one square matching at each end, of opposite types. Indeed, on the four path names
+the transported matchings form a square. We call a tour made in this way a \emph{guest}. A
+spanning cycle of the projected graph will be called an \emph{order} of the cells. In
+particular a guest can be made by removing a contact link from an order.
+
+\subsection{Two ways to use a cell HD}\label{sec:2.1}
+
+\begin{prop}[Contacts on projected cycles]\label{prop:contacts}
+Suppose that the projected edge occurrences decompose into \(v\) orders of the cells. A
+physical HD exists if one can mark one edge on each order with all \(2v\) ends distinct. It
+also exists under the folded arrangement described below. Both constructions give \(v-1\)
+guests with distinct \(Y\)-cap cells.
+\end{prop}
+\lead{Separated contacts} Single out one order as the root. In a list of \(v\) orders, one
+root and \(v-1\) guests, it suffices to select one link per order with all \(2v\) ends
+distinct. Keep the two ends of the root selection as consecutive closing cells. We give the
+details also for use in \S\ref{sec:4}.
+
+Change the bit origins successively to straighten the root links away from its closing seam.
+Along each link use a side of the square for blue and its complement for red. The sides are
+\(01,23\) of type \(X\) and \(02,13\) of type \(Y\). At an ordinary free cell change type.
+The common corner goes straight, and the two other blue ports join via the fourth corner.
+Use the complementary paths for red. At the two ends of a contact turn at one and go
+straight at the other. The straight side, transported across the contact, must coincide with
+one of the two sides at the turn. For example with blue turning from \(01\) to \(02\) at
+\(x\), and straight \(01\) at \(y\) in the same frame, blue has the path
+\[
+x1,x3,y3,y2,x2
+\]
+and goes straight at \(x0,y0,y1\). Red uses \(x2,x0,y0,y1,x1\) and goes straight at
+\(x3,y2,y3\). The matchings left for the guest are opposite. Reversal, translation and
+interchange of axes give the other cases. Each passage returns to the cell of its entry.
+
+Scan the root away from the closing pair. At the first end of a contact go straight if
+entering on \(X\), otherwise turn to \(X\). At the other end do the operation still owed.
+Take side \(01\) throughout each \(X\) interval, which is unchanged by the low bit. A
+straight \(Y\) can only occur at a second end. Its side specifies the earlier \(Y\) interval
+that ended at its first end, after transport by the contact bit. Each earlier interval ends
+only once, so backward substitution works. Finally, two consecutive free squares close
+\emph{arbitrary} pairs of through paths in the two colours provided their sets of ends at
+the two banks are complementary sides. Straighten the link between the squares. Of the
+twelve edges of the two squares and link choose six for blue, the rest for red. Replace each
+exterior path by its edge between ports. For all \(4^2\cdot2^2=64\) pairs of end sides and
+bijections for both colours, \code{end\_general} tests the choices until it finds one
+eight-cycle per colour. Expanding the paths proves the claim.
+
+Separated contacts exist if \(n>3v-2\). Here is a useful counting proof. For \(s\) requested
+cycles avoiding \(c\ge1\) forbidden vertices the sufficient condition is \(n>3(s-1)+2c\).
+Take a maximum partial selection of \(j<s\) held pairs, with the \(b=n-c-2j>j+c\) remaining
+vertices singleton blocks. Each block will carry a set of assigned requests satisfiable
+inside it while freeing any one specified vertex. On a missing cycle an edge between blocks
+augments the selection. Otherwise select two incidences leaving each block, possible since
+the cycle spans the vertices. At most \(2c\) go to forbidden vertices. Thus at least
+\(2b-2c>2j\) of the selected incidences meet held pairs. Some pair receives at least three.
+They use both its ends, since one end has degree two. They also come from at least two
+blocks. Hence two of them link different ends to different blocks. Combine it with the two
+blocks. Release its old request and assign the missing one on either of the two links, using
+the other side from any specified vertex to be freed. The two old blocks never have to free
+two vertices in one. Both \(b,j\) decrease by one, preserving the inequality, and
+augmentation is forced. Reserve one root edge and take \(s=v-1,c=2\), with no work if
+\(v=1\).
+
+\lead{Folded contacts} Given the cyclic root order \(w_0,w_1,\ldots\), number its vertices in the order
+\(w_0,w_1,w_{-1},w_2,w_{-2},\ldots\), now indexed from zero. Each guest may use a different
+slot \(j\), between \(j-1,j\), for \(2\le j\le n-1\), even if endpoints are shared. A
+contact in the last slot must have bit different from the parallel root link, automatic
+here. This suffices. Along any run of occupied slots take a constant flag \(f\in\{0,1\}\),
+paying matching \(1+f\) on the left and \(2-f\) on the right. In particular the cells paying
+\(Y\) are distinct.
+
+For completeness here is the induction certificate in \code{read\_rules}, \code{tile},
+\code{check\_rules}. The root has links \(01\), all \(i,i+2\) in range, and \(n-2,n-1\).
+Straighten its bits except at the final link. A table row is a set of attainable pairings of
+exposed ends by the two residual colours, each with its flag. Each bank of four exposed ends
+refers in turn to the next cell, the cell after it, and, if present, an incoming contact at
+the next cell. A signed partner code gives partner by absolute index starting at 1 and
+colour by sign. The alphabet in the data uses lower case for negative, upper for positive.
+Simultaneous XOR on all banks and interchange of the two colours preserve attainability. The
+flag is free between runs.
+
+At each cell attach the first bank and any incoming contact bank to the current vertices.
+Carry the second bank forward except at closure, when it attaches to this cell with the last
+root bit. Insert the matching \(2-f\) if there was no incoming contact and \(1+f\) if there
+is no outgoing one. In each matching use the lower ends in increasing order. Except at
+closure, for each row in order add the link to the next cell at initialization only, then
+the link two ahead, then the outgoing contact if present. The mask colours these new edges
+starting at the low bit. Replace old paths by their paired edges. Check degree two in each
+colour at each current vertex and one total incidence per exposed end, and reject any
+component without two exposed ends before closure. At closure require one component per
+colour. The initial masks give the whole starting row. Every transition, indexed by blank, 0
+or 1, gives a predecessor and mask for \emph{each} pairing in the next row. Every row has a
+closing witness for every allowed last bit. This verifies the induction on arbitrary words
+with the first slot blank. The table has 458 reachable rows, 2,782 pairing entries, 11
+initial masks, 6,684 transition witnesses and 567 closures.
+
+\subsection{When there are several units}\label{sec:2.2}
+
+Call a prescribed edge a \emph{mark}, and call a unit assigned to a block of shorter-order
+directions its \emph{donor}. We claim that \(2(a-1)\) units, with at least one unit in any
+case, suffice for a cell HD retaining one arbitrary prescribed edge per occurrence in its
+own order. For each proper order split the occurrences into at most two simple blocks. Give
+each nonempty block one different unit. Normalize the unit and apply the path construction
+of \S\ref{sec:1.5} to the single common order \(q\) in the block. Place the unit's required
+edge on the seam. At most two of the \(q\) translates per horizontal label are excluded,
+hence at most \(q-1\) in all. The unused units stay natural. Labels on parallel edges can be
+restored after this calculation, provided any specified actual occurrences are compatible.
+We will prescribe marks at distinct edges.
+
+If \(u\ge2a-1\), reserve one unit as root and use this observation on the rest (at \(a=1\)
+use natural orders). In the folded root after normalization the step at slot \(j\) is \(\pm
+j\), so every class has two slots except the root class with one, enough for its possible
+other occurrence. This gives the prism HD.
+
+For \(u\ge2\) there is always a cell HD. Split the projected list into two simple generating
+lists, separating repetitions, with at least one unit in each. Apply \S\ref{sec:1} to both
+lists. When \(n>3K-2\) use separated contacts. We spell out the remaining case for
+\(n\ge11,\ 2\le u\le 2a-2\). Since there are at most \(n/p-1\) nonunits, \(p\ge5\) is
+impossible here because \(n(1-3/p)>6(a-1)-5\) already at \(5^2\), and thereafter by growth.
+Thus \(n=3k=3^a,\ a\ge3,\ K\ge k+1\).
+
+Split the nonunits evenly, up to rounding, into two simple lists on height \(k\), separating
+repetitions. After division by 3 each has at least two units, since each has at least
+\(\lfloor(k+1-u)/2\rfloor\) entries, of which at most \((k/3-1)/2\) are nonunits. This gives
+two already at \(k=9\) and the margin increases. Give each list one donor unit. For the
+first list take the end layers of the three-layer strip to be 0 and 2 modulo 3, so its seam
+runs between them. At each end, in addition to the incident midpoint of \S\ref{sec:1.1},
+request any extra midpoint differing from it modulo 3. This works by \S\S\ref{sec:1.2} and
+\ref{sec:1.4}. Each extra matching is untouched and still meets each joined order once. Thus
+each such order has two possible contacts, one in layer 0 and one in 2. For the second list
+we shall put one end layer at 1 and use the extra matching in that layer. The other end
+layer will be chosen below.
+
+Use the first donor and the \(u-2\) natural units as matchings from 0 to 2. In common height
+coordinates, independently centred at the two extra midpoints, they are nonzero translations
+after appropriate choice of those midpoints. Indeed there are \(2k/3\) choices at one end
+and at most \(u-1\) exclusions. The donor wires on that seam are intact. Complete each
+centred contact matching fictitiously by the missing reflected pairs, and pair the
+fictitious labels arbitrarily between layers. We want disjoint unit links such that no label
+met in 0 is also met in 2. This lets each first-list order choose its other contact.
+
+For \(k\ge27\) suppose \(s\le u-2\) unit links have been chosen. Of the \((k-1)/2\) starting
+pairs exclude those containing a used start, those whose label has a used end, and those
+whose translate contains a used end. At most \(3s\) pairs are excluded, fewer than
+\((k-1)/2\) since \(3(2a-4)<(3^{a-1}-1)/2\) starting at \(a=4\). A remaining pair's
+translate has nonzero centre, so at least one of its two ends avoids its own label. Use that
+link. At \(k=9\) there are at most three translations and no value occurs more than twice.
+Extend a shorter list to three under this rule. \code{contact\_nine} checks all 24
+permutations of the labels of the four pairs and 112 multisets of translations. For each it
+scans the \(9^3\) triples of starts until the starts and ends are separately distinct and
+the two sets of noncentral labels are disjoint. This covers 2,688 inputs.
+
+The first nonunit contacts and all the chosen unit links occupy at most \(k-1+2(u-1)<2k\)
+vertices in 0 and 2 together. Choose either layer with a spare vertex. The second strip may
+have its seam joining 1 to this layer, by choosing the direction of its unit and the
+starting layer. Take a centre in 1 as above, then translate the entire second strip by a
+multiple of 3 so that this centre is linked along its seam to the spare vertex. Use this
+uncut link as its donor contact. This proves separated contacts in the remaining case.
+
+\section{Attaching a direction to a sparse physical row}\label{sec:3}
+
+The next step adds a unit when the nonunit projections have repetitions. A lift of a
+spanning cycle can split into several circuits. We keep short paths with specified bit names
+so that the first few switches join those circuits. We must be able to find such paths again
+after the lift.
+
+Call three consecutive vertices of one tour a \emph{triple}. Its bit pattern refers to the
+actual two-bit vertex names in the group, before changing any row origins. We require one of
+the following certificates in a row HD. All triples in a certificate are vertex-disjoint and
+in distinct tours.
+
+\begin{itemize}
+\item[\textbf{T.}] A triple using bit changes \(X,Y\) in either order, missing the bit name
+\(b\) among the four. Another triple has names \(b,b,b\oplus d\) in some traversal, where
+\(d=X\) or \(Y\).
+\item[\textbf{L.}] Three triples with names \(b,b,b\oplus d\), one per arc \(b\to b\oplus
+d\) of a tree on the four names directed toward a root.
+\end{itemize}
+
+\begin{lem}[Sparse extension]\label{lem:sparse}
+Let a prism row on \(h\) cells have \(t\) projected occurrences. Suppose its HD contains a
+certificate T or L that extends to one vertex-disjoint triple per tour. Across \(m\ge3\)
+odd layers, add a unit of either bit with generating cell return. The resulting graph has
+an HD with T or L. The packing hypothesis holds whenever \(4h>9t\).
+\end{lem}
+
+\subsection{Finding the certificates}\label{sec:3.1}
+
+A guest consists of four copies of an open spanning path of cells with the two end caps. A
+run of links of bit 0 along its path allows a triple with repeated name \emph{any} \(b\) at
+either boundary of the run. The other step can be a cap or an adjacent link of bit 1. If the
+path starts with bit 1 when read from its \(Y\) cap, there is a triple with changes \(Y,X\)
+missing any desired name. In particular, write \(c\) for the cell of this cap and \(d\) for
+its neighbour on the path. When the missing name is \(b\), the triple uses \(b\oplus
+X,b\oplus3\) in \(c\) and \(b\oplus Y\) in \(d\).
+
+Suppose there are at least four guests with distinct \(Y\)-cap cells and at least one guest
+path contains a bit-0 link. Assume the paths have at least three cells. Here is a proof that
+T or L is available.
+
+If a guest starting with 1 also contains 0, take the first run of zeros on it. Its left
+boundary gives a repeated-name triple with third name \(b\oplus X\). If there is a second
+guest starting with 1, take the missing-name triple on that second guest. The only possible
+collision is when the third vertex of the first triple lies in the second guest's \(Y\)-cap
+cell. The other boundary of the run gives another \(X\) change at a different cell,
+including the case of an \(X\) cap at the path end. Thus T works. More generally a guest
+starting with 0 gives two choices at its initial run. The \(Y\) choice can conflict only if
+its cap cell is \(d\) of the missing-name guest. The \(X\) choice can conflict only if its
+third vertex is at \(c\). With at least two guests starting with 1 one of their distinct
+\(c\)'s avoids the latter conflict. With just one starting with 1, some guest starting with
+0 avoids the former. This proves T whenever both kinds of triple are available in this
+discussion.
+
+Otherwise all guests start with 0. For each guest \(i\), write \(c_i,x_i\) for its first two
+cells and \(y_i\) for the cell of the third vertex in the \(X\) choice at the other boundary
+of the initial run. The three cells are different because either the run ends before a link
+of bit 1 leading outside it, or the whole path has bit 0 and ends at the \(X\) cap. Choose
+distinct \(i,j,\ell\) such that
+\[
+y_j\notin\{c_i,x_i\},\qquad y_\ell\ne c_i.
+\]
+If all \(y\)'s are different any \(i\) works by counting. If a value occurs at least three
+times choose three of its owners. If the maximum multiplicity is two, take \(i,j\) sharing a
+value and choose \(i\) from those two so the remaining values are not all \(c_i\), possible
+by distinctness of cap cells. Use the \(Y\) choice at \(i\) with repeated name 0, the \(X\)
+choices at \(j,\ell\) with repeated names 1 and 3 respectively. The arcs are
+\(0\to2,1\to0,3\to2\). The only possible collisions are exactly those excluded. This proves
+L.
+
+Whenever a projection is repeated, at least one zero link can be put in a guest in either
+construction of \S\ref{sec:2} with guests. There are \(n\) edges of the repeated length and
+fewer than \(n\) contact slots. At an unmarked edge the two orders are different and at most
+one is root. Assign bit 0 to a guest. This choice is made before solving the residual
+routing. The same argument works with one path of marks in \S\ref{sec:4}. A second way to
+obtain T for separated contacts, if \(n-2K\ge2\), is to take a repeated-name triple in a
+guest and a free-cell turn in blue. More precisely, choose the cell of the turn away from
+the \emph{third} vertex of the guest triple, then use the name missing at the turn as the
+repeated name. This does not require four guests.
+
+\subsection{The lifting rule}\label{sec:3.2}
+
+Suppose the row is a prism on \(h\) cells with \(t\) projected occurrences, and has an HD
+with T or L. It has \(t+1\) tours. Add a single exterior unit of bit \(e\) through \(m\ge3\)
+odd layers, with a generating translation on the cells at return. If
+\begin{equation}\label{eq:3}
+4h>9t,
+\end{equation}
+complete the certificate to one disjoint triple per row tour by greedy choice, since each
+used vertex rules out at most three starts. The actual packing in place of \eqref{eq:3}
+suffices.
+
+Change low-bit origins in layer \(i\) by \(ie\bmod2\), and use identical row HDs in those
+frames. All open wires are straight. With seam bit \(e=0\) there are four circuits
+initially, indexed by name. With \(e=1\) there are two, indexed by sheet, since \(h\) is
+odd. Use alternating switches per triple as in the preliminaries.
+
+On three strands in different circuits, \emph{either phase} joins the three circuits because
+the exterior pairs are the three straight ones and neither replacement contains one. With
+two straight codirected strands on one circuit and the third on another, if the two on one
+circuit are adjacent in the triple, either phase joins both. Indeed the two exterior pairs
+between those strands are crossed from start to end, and the remaining one is straight.
+Neither replacement has a common pair with them. All these checks are on six ends, and use
+even when \(m=3\) the actual middle cap path.
+
+For \(e=0\), use the first triple of T, then the second with its two equal names on the
+still untouched circuit. For L start at the root and add children after parents, using the
+two strands of the fresh child's circuit. The directions on the fresh strands remain
+forward. For \(e=1\) begin with the \(X,Y\) triple of T or any \(Y\)-arc of L. Two adjacent
+strands lie in the same sheet, the third on the other. This joins the two circuits. All
+further triples use the single-circuit rule of the preliminaries, since untouched disjoint
+strands are intact. Each row colour joins along the open path of layers. Thus we have an HD.
+
+We verify that the certificate persists. In the new wire tour both edges of \emph{every}
+triple occur together in layer 1. In the old colour one end layer retains its first edge and
+the other its second. In each case the retained edge at the middle vertex is adjacent to the
+new vertical step. The two end frames are unshifted, and the actual vertical bit change is
+\(e\).
+
+\begin{itemize}
+\item With \(e=0\), each repeated-name triple recurs in its old colour by using the retained
+changing edge. The middle vertex of that edge has the repeated name. For T use the
+missing-name triple in the wire tour.
+\item With \(e=1\) and T, use the retained \(Y\) edge and new \(X\) at the middle vertex of
+the first triple, which restores the missing-name pattern. Use the retained zero and new
+\(X\) in the other colour. These are disjoint since the triples have disjoint supports in
+straightened coordinates.
+\item With \(e=1\) and L, take an arc \(b\to b\oplus Y\). Its retained \(Y\) edge and the
+new \(X\) give a triple missing \(b\oplus3\). If this missing name has an outgoing arc, take
+that arc's retained zero and the new \(X\). Otherwise the missing name is the root, and
+\(b\oplus Y\) has an outgoing arc. Take its triple in layer 1 of the wire colour, where its
+names are shifted by \(X\). The repeated name is exactly \(b\oplus3\). Again the two
+supports used were disjoint.
+\end{itemize}
+
+This proves the lifting rule including its output condition.
+
+\section{Attaching a direction to a dense row}\label{sec:4}
+
+\begin{lem}[Dense extension]\label{lem:dense}
+Let the row have \(h\) cells, \(t\ge4\) projected occurrences and a cell HD that can retain
+any one prescribed projected edge per occurrence in its designated order. Use \(m\ge3\) odd
+layers as in \S\ref{sec:3}. Normalize the cell return to \(+1\), and straighten the open
+wires. The method in this section needs no restriction on the bits of the links of the row,
+apart from having the same inventory in each copy. Under these hypotheses the physical lift
+has an HD, with T or L when there is a repeated row direction.
+\end{lem}
+A dense row need not have space for the packing of Lemma~\ref{lem:sparse}. Instead we
+remove one edge from each projected order. If these edges themselves form a path, the
+untouched wires can be described by two short lists of cells. The important point is that
+the partner of a cell in one list is at most two places away in the other.
+
+\subsection{Cutting one path out of the orders}\label{sec:4.1}
+
+Represent a singleton unsigned length by its smaller positive representative, and a double
+by both positive representatives in \(1,\ldots,h-1\). Write the resulting integers in
+strictly descending order \(d_1,\ldots,d_t\) and put \(k=t+1\),
+\[
+z_0=0,\qquad z_i=z_{i-1}+(-1)^{i-1}d_i.
+\]
+These are different points, by strict nesting of successive intervals. Prescribe the edge
+\(z_{i-1}z_i\) to its own order. In each layer extract these \(t\) edges, obtaining the path
+of marks and \(t\) spanning guest paths.
+
+Orient guest \(i\) from \(z_{i-1}\) to \(z_i\) in even layers, backwards in odd layers.
+Orient the path of marks from \(z_{k-1}\) to \(z_0\) in even layers and backwards in odd
+layers. Connect successive paths by the open wires at their common ends. At an even-to-odd
+interface the guests use \(z_1,\ldots,z_{k-1}\), leaving \(z_0\) to the path of marks. At an
+odd-to-even interface they use \(z_0,\ldots,z_{k-2}\), leaving \(z_{k-1}\). Thus every
+active height gives exactly one link per interface. This forms \(t\) spanning paths on the
+\(mh\) cells and one path on the active cells. Give each spanning path its four wires and
+opposite caps at its ends. The two rails of the remaining active path are
+\[
+A_{k-1},\ldots,A_0\quad\hbox{and}\quad B_{k-1},\ldots,B_0,
+\]
+where \(A_i,B_i\) denote the cells at \(z_i\) in layers 0 and \(m-1\), respectively. The
+rails are connected from \(A_0\) to \(B_{k-1}\) by \(k(m-2)\) internal cells with full
+squares. Guest \(i+1\) takes caps at \(A_i,B_{i+1}\). Write \(H_i=0\) if this leaves \(Y\)
+at \(A_i\) and \(X\) at \(B_{i+1}\), and \(H_i=1\) for the reverse. The two cells
+\(A_{k-1},B_0\) have full squares. Each is an end of the active path.
+
+The seam, with any inactive vertical lines between successive active heights, joins \(B_j\)
+to \(A_{s(j)}\). A branch so obtained has \(r=0\) or \(r\ge m\) internal cells, each with a
+full square. No inactive cycle is left because the seam return generates. The increasing
+cyclic order of the active heights reads the even indices upwards, then the odd indices
+downwards. Thus
+\[
+s(1)=0,\quad s(j)=j-2\ (j>1\text{ odd}),\quad
+s(j)=j+2\ (j\text{ even},\ j+2<k).
+\]
+For the remaining even \(j\) the answer is \(k-1\) if \(j=k-2\), and \(k-2\) if \(j=k-1\).
+Thus \(|s(j)-j|\le2\) in the ordinary linear indexing. This bound, illustrated in
+Figure~\ref{fig:rails}, is why we sorted the representatives before cutting the orders.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.6cm,y=1.65cm,line cap=round]
+\draw[ink,thick] (0,1)--(6,1) (0,0)--(6,0);
+\draw[ink,thick,densely dotted] (-.62,1)--(0,1) (6,0)--(6.62,0);
+\foreach \i/\j in {1/0,2/4,3/1,5/3,6/5}
+  \draw[black!65,thick] (\i,0)--(\j,1);
+\foreach \i/\j in {0/2,4/6}
+  \draw[copper,very thick,dashed] (\i,0)--(\j,1);
+\foreach \i in {0,...,6}{
+  \node[above=2pt] at (\i,1) {\(A_{\i}\)};
+  \node[below=2pt] at (\i,0) {\(B_{\i}\)};
+  \foreach \j in {0,1} \filldraw[fill=white,draw=ink,thick] (\i,\j) circle (2.7pt);
+}
+\foreach \i/\j in {0/0,6/1} \fill[ink] (\i,\j) circle (3.1pt);
+\end{tikzpicture}
+\caption{The two rails for \(k=7\). A sloping line represents the whole
+branch from \(B_j\) to \(A_{s(j)}\). Crossings are not cells.
+The two dashed branches meet the cells with a full square (solid dots).
+The dotted continuations are joined by the path through the inner layers.}
+\label{fig:rails}
+\end{figure}
+
+\subsection{Local paths in the two remaining colours}\label{sec:4.2}
+
+We prove a finite routing lemma for these rails with any bits. Each link of a rail carries
+blue on one side of the square and red on its complement. A side has a type (encoded by 0
+for \(X\), 1 for \(Y\)) and one of two positions within its type. A branch includes the two
+bank cells, their remaining matchings and all its internal cells and links. A port is the
+end of a rail wire incident with the branch. All links within the branch can be
+straightened, transporting the assigned port sides. A route uses all vertices once in each
+colour, in paths pairing its ports, with no closed component. A path between two ports at
+one vertex may be a singleton.
+
+A branch is ordinary unless it meets \(A_{k-1}\) or \(B_0\). We require ordinary routes to
+give two through paths of each colour at \emph{each} bank, connecting its own earlier and
+later rail links. Their interiors may visit either bank. Use the following sufficient table.
+A turn \(T\) changes type, a straight passage \(S\) keeps type. A straight side stays
+unchanged in its bank frame when of the remaining matching's type, and goes to its opposite
+side otherwise. Turns allow either position subject to the alignment below. At \(A_i,B_j\)
+put \(g=H_i,\ f=H_{j-1}\), respectively.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{.37\linewidth} >{\raggedright\arraybackslash}p{.37\linewidth}@{}}
+\toprule
+Cap choices & Even \(r\), including zero & Odd \(r\ge3\)\\
+\midrule
+\(g=f=0\) & \(S\) on \(Y\) at \(A\) and \(T\) at \(B\), or \(T\) at \(A\) and \(S\) on \(X\) at \(B\) & \(TT\), or \(SS\) with \(A\) on \(X\) or \(B\) on \(Y\)\\
+\(g=f=1\) & As in the preceding row with types exchanged & \(TT\), or \(SS\) with \(A\) on \(Y\) or \(B\) on \(X\)\\
+\(g\ne f\) & \(SS\) on different types & \(ST\) or \(TS\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+When \(r\) is even and \(g=f\), require that the straight side coincide after transport with
+the side of that type at the turn. A straight passage and an alignment each impose one
+equation between the two side positions (with known XOR constant including the wire gains).
+Keep a graph of these equations on the rail links. We will require a \emph{forest}. In
+particular no consistency around an unchecked cycle is assumed. Choose one position in each
+component and propagate.
+
+Two exceptional branches remain. The bottom one joins full \(B_0\) to \(A_2\). The top one
+joins full \(A_{k-1}\) to \(B_j\) with \(s(j)=k-1\). These four cells are distinct for
+\(k\ge5\). Each exceptional branch has three port groups of two ports per colour. Order them
+at the top as the port group at the full cell, the group at \(B_j\) toward lower indices,
+then the group toward higher indices. At the bottom use the full cell, the group at \(A_2\)
+toward higher indices, then the group toward lower indices. The first two groups at the top
+join, respectively, to the second and first at the bottom by the intervening ordinary rail
+paths. We allow all possible bijections independently for each colour and each connection. A
+pair of exceptional type assignments passes if for every choice of positions on the six
+sides and every such set of bijections there are local routes producing two paths per colour
+between the two remaining groups, covering everything processed. This test is applied
+\emph{after} allowing the ordinary routes to realize any of those bijections. No position
+constraint needs to be passed from the exceptional cells to the ordinary branches.
+
+The two paths in each colour now extend over the ordinary cells leading toward
+\(A_0,B_{k-1}\). Use free-cell turns on all but two consecutive internal cells of the
+connecting path. The closing check of \S\ref{sec:2.1} works for the remaining two. The
+ordinary branches may have detours on both sides. The through-path requirement and absence
+of closed components justify contracting all their paths before this calculation.
+
+\subsection{Finite proof of the routing lemma}\label{sec:4.3}
+
+We give the two finite inductions separately. The first controls the length of each branch.
+The second controls the number of branches.
+
+\lead{A branch} Give a cell its one remaining matching or both. For each edge subset and
+each subset of the four outgoing wires as blue, assign the complement to red. The incoming
+wires, ports and their colours are already specified. In each colour replace previously
+processed paths by paired edges. Require degree two at each processed vertex and record the
+new pairing on the ordered external and outgoing ends. Reject any closed circuit. The
+procedure \code{trace\_ports} walks from each as yet unpaired end and requires that the
+walks account for the entire vertex set. Keep every achievable pair of pairings. Thus
+extension by one full square is a fixed operation on a finite set. After the first bank the
+sets after 3 and 5, and after 4 and 6 intervening squares agree, checked in \code{prefixes}
+for the inputs used. For a full starting bank the set at zero is also contained in that at
+four. Hence at an exceptional branch use 0 for every even length and 3 for every odd length.
+At an ordinary branch test lengths 0, 3 and 4 separately. The table with its required
+alignments gives 48, 280 and 48 cases at lengths 0, 3 and 4, respectively. At length four
+\code{local\_tests} also verifies 32 unaligned cases, giving 408 in total. The equation
+forest still imposes alignment at every even length when the two cap bits agree. On
+exceptional branches \code{robust} uses the same transition with a full first bank. For each
+choice of positions it keeps the entire set of possible paired routings. It tests all
+\(2^4\) interbank bijections by an actual pairing traversal in the two colours.
+
+\lead{The rail induction} Denote a rail link arriving at index \(i\) from \(i-1\) by its
+type \(\alpha_i,\beta_i\) for the two rails, respectively. Include \(\alpha_0,\beta_k\)
+toward the connecting path. The ranges are \(0\le i\le k-1\) on \(A\) and \(1\le i\le k\) on
+\(B\). The input at each step \(j\) is just the parity of the branch from \(B_j\). We
+describe the full state explicitly to fix the order of the ports.
+
+\begin{enumerate}
+\item Process branches 0 and 1, choosing \(H_0=0\). Keep a bottom record
+\(q=(\beta_1,\alpha_3,\alpha_2,r_0',1-H_2)\), where \(r_j'\) is 0 or 3 according to parity.
+The last entry is the remaining matching at the nonfull bank in type codes. For the ordinary
+branch 1 apply the table at \(A_0,B_1\). At an even next index \(j\), initially 2, store
+\[
+(q,\alpha_{j-1},\alpha_j,\alpha_{j+1},\alpha_{j+2},\beta_j,
+                      H_{j-1},H_j,F).
+\]
+Here \(F\) is the partition by connectedness in the equation forest on just the five
+displayed rail links. At every introduction try both values of an unspecified bit.
+\item When at least five input symbols remain, process \(j,j+1\) with partners
+\(A_{j+2},A_{j-1}\). Introduce
+\(\alpha_{j+3},\alpha_{j+4},\beta_{j+1},\beta_{j+2},H_{j+1},H_{j+2}\). The cap bits on the
+first branch are \(H_{j+2},H_{j-1}\), on the second \(H_{j-1},H_j\). Apply the table, add
+the equations one by one, rejecting a join within a component, and restrict connectedness to
+the next five links. All later incidences with old links are in this boundary. The record
+\(q\) needs no positions because the exceptional test is universal.
+\item With three or four symbols left, try all remaining type and cap choices. Equivalently
+translate \(j\) to 2 and \(k\) to 5 or 6, since \(j-2\) is even and the successor rule for
+the remaining indices translates with it. Check the ordinary branches as before. For the
+exceptional top index \(d\) use \((\alpha_{k-1},\beta_d,\beta_{d+1},r_d',H_{d-1})\) and the
+bottom record to run the exceptional test.
+\item Take sets of possible states, using union over all successful extensions. The input
+also tracks the sum modulo two of the branch parities read. At termination require success
+for every suffix with \(k+\sum_j r_j\) odd. This follows from \(k+\sum_j r_j=k+m(h-k)\) with
+\(m,h\) odd. A smaller state set at equal accumulated parity can replace a larger one
+because all extensions are monotone. \code{rails} constructs a finite family of such lower
+bounds, then rechecks its defining properties directly. There are 187 sets for each parity.
+Each initial set contains one of the corresponding bounds, every bound after either pair of
+input bits contains a bound of the new parity, and each bound succeeds for every required
+final suffix. These three facts prove the induction, including \(k=5,6\).
+\end{enumerate}
+
+This proves the dense-row construction. In particular each spanning path gives a guest with
+two opposite caps. If there is a repeated row direction, label its two occurrences at some
+unmarked link so a guest gets bit 0, doing this identically in every layer. The prescription
+in \S\ref{sec:2.2} fixes projected marks, so the relabelling is harmless. The cap sites on
+the two rails are all distinct. Section~\ref{sec:3.1} supplies T or L.
+
+\section{Proof of Theorem B}\label{sec:5}
+
+\begin{prop}[Induction for the prism]\label{prop:prism}
+Theorem~\ref{thm:B} holds, and when \(n\ge5\) and there is a repeated projected length we can obtain T or L in the decomposition.
+\end{prop}
+
+Induct on \(n=p^a\). The small verification in \code{small\_checks} covers \(n=5,7,9\) with
+at most four occurrences and at least one repetition. Use one mask bit at \(2(d-1)+e\) for
+length \(d\le(n-1)/2\), bit \(e\). Keep every generating mask in this range. The companion
+gives each physical cycle as a word in base-36 digits with vertex \(4x+b\) for cell \(x\)
+and bit name \(b\). It tests the vertex permutations and equality of the full physical edge
+multiset with the squares and all links. For each of the 7, 30 and 81 masks, respectively,
+it also finds T explicitly. For \(n=5,K=3\) it finds a full disjoint packing of the
+remaining triples together with T. At 3 use folded contacts on the natural orders.
+
+If \(u\ge2\), \S\ref{sec:2.2} gives the decomposition. For \(n<11\) outside the small
+verification with repetitions and \(K\ge5\), we have \(u\ge2a-1\) since at 9 there are at
+most two nonunits. When all projections are simple the only possible small uncovered case of
+\S\ref{sec:2.2} with several units would have \(n=9,\ u=2\), where \(K\le3\) gives separated
+contacts. For repeated lists with \(K\ge5\) the four-guest argument supplies the extra
+conclusion. With \(K\le4,\ n\ge11\), use separated contacts, since \(n>3K-2\), and the
+free-cell argument of \S\ref{sec:3.1}. If \(u=1\) and there is no repetition, \S\ref{sec:1}
+gives a cell HD and \(K\le1+(n/p-1)/2\) suffices for separated contacts.
+
+There remains one exterior unit and a repeated nonunit projection. Normalize the exterior
+projected unit to 1. Take the subgroup generated by the nonunits, of order \(h\), and
+\(m=n/h\). Dividing the nonunits by \(m\) gives the row occurrences, \(t=K-1\) of them. In
+coordinates \(i+mx\) these form identical rows, with seam increase 1 in height and the
+actual exterior bit carried along the wires. The row has a repeated projection.
+
+\begin{itemize}
+\item For \(h=3\) the triangle is doubled. On the cells take three tours with distinct
+starting heights. In each layer each takes two triangle steps of common sign \(\epsilon_i\)
+and then one forward wire. Choose \(\sum\epsilon_i\equiv1\bmod3\), possible for every odd
+\(m\ge3\). The total height increment is \(1+2\sum\epsilon_i=0\bmod3\). Each triangle edge
+is used twice and every wire once. Use separated contacts and, for \(n\ge11\), the free-cell
+argument. Order 9 has already been checked.
+\item For \(h\ge5,\ 4h>9t\), apply induction to the physical row and use \S\ref{sec:3.2}.
+The additional packing at \(h=5,t=3\) also permits this lift.
+\item Otherwise \(t\ge4\). Write \(h=p^b\). At most \(h/p-1\) of its occurrences are
+nonunits, so there are at least \(\lceil4h/9\rceil-h/p+1\) units. For \(b\ge2\) this gives
+at least \(2(b-1)\) units. Indeed the smallest bounds for \(b=2,3\) are 2 and 4 at 9 and 27
+respectively, and \(3^{b-2}+1\ge2(b-1)\) thereafter. For \(b=1\) all generate. Apply the
+marked-order construction of \S\ref{sec:2.2} and then \S\ref{sec:4}.
+\end{itemize}
+
+All branches give the extra conclusion when needed. This proves Proposition~\ref{prop:prism}
+and hence Theorem~\ref{thm:B}. \hfill\(\square\)
+
+\section{Extending a decomposition on a cyclic 2-group}\label{sec:6}
+
+We return to Theorem~\ref{thm:A}, now with \(p=2\). In a cyclic 2-group the unique
+involution is excluded by even valency. The case \(C_2\) is therefore vacuous. Throughout
+the dyadic proof the word \emph{order} refers to the order of a group element or a
+subgroup.
+An occupied order is the order of at least one input direction. Put \(a_q\) equal to the
+number of directions of order \(q\) and \(t(H)=\sum_{q\le H}a_q\). We identify the subgroup
+of order \(H\) with \(C_H\) by dividing its elements by the index. A gap after \(H\) means
+that the next occupied order is \(mH\) with \(m\ge4\). The final order has no gap after it.
+For example, the directions \(1,4,8,32,64\) on \(C_{1024}\) give the chain
+\[
+16\longrightarrow32\longrightarrow128\longrightarrow256\longrightarrow1024 .
+\]
+There are gaps after 32 and 256. At 128 the construction must both join the copies of the
+32-vertex graph and prepare for the subsequent doubling. We do this by retaining two edges
+of the original length in each designated tour. One edge connects copies at the next step.
+Copies of the other edge provide both future reserves.
+
+The following sufficient conditions isolate the two main ways to cross a gap. A sparse row
+permits a direct packing of triples. Many units allow us to rebuild the row with prescribed
+edges. Sections~\ref{sec:8}--\ref{sec:11} cover the intermediate cases.
+
+\lead{Induction invariant and order of choices}
+Fix the chain of occupied orders, including the direction lists at all its levels. There
+are two ways to pass from \(H\) to \(mH\). We may start afresh at \(H\) with the path data
+of \sref{6.1} and apply \sref{6.2}. Otherwise we use a row already constructed at \(H\). In
+this latter case we look ahead to a donor of order \(mH\) and choose its sign \(u\) when
+constructing that row. The invariant for the inherited row requires \emph{one} HD of the
+row, indexed by its lengths \(d\), and two distinct even residues \(S,T\) modulo \(H\). For
+every even \(d\) its tour must contain edges of length \(d\) with sums \(S,T\). For every
+odd \(d\) the required sums are \(S+u,2S+u-T\). In either case the first sum is used now
+and the second is kept. We also retain a record of the copies used, the directions left as
+natural tours, and the edges removed from each copy, as specified in \sref{9.2}.
+
+We copy the same HD into every layer. At \(m=2\) the two outer interfaces suffice. At
+\(m\ge4\) the intervening interfaces are grouped in consecutive pairs. Once the requests
+for the following step are known, each pair of middle interfaces can use a different triple
+packing adapted to its own forbidden antipodes. Only the pair containing the central layer
+must protect the kept edges. In a natural tour the representative of a kept sum can be
+chosen after that pair's packing, since the two eligible edges are disjoint. These choices
+never change the row HD. In particular, if a charge in forming the row depends on
+restrictions from two different pairs, it must satisfy them simultaneously. We will need
+this distinction in \sref{10.3}. Both kinds of extension produce the invariant at \(mH\)
+whenever another step is needed.
+\begin{thm}[Sufficient conditions at the gaps]\label{thm:tests}
+A connected simple positive even-valent Cayley graph on a cyclic 2-group has an HD if at
+every gap at least one of the following tests passes.
+
+\begin{enumerate}
+\item \(H\le32\).
+\item \(9t(H)\le H\).
+\item \(H=64\). The proof of this finite-height step is deferred to \S\ref{sec:7}.
+\item \(H\ge64\) and
+\[
+a_H\ \ge\ a_4+\sum_{8\le q<H}
+   \left\lceil \frac{a_q}{\max(1,\lfloor(q-1)/10\rfloor)}\right\rceil .
+\]
+The sum runs over powers of two. In the term for \(q=H/2\) one may replace the ceiling by
+\(\min(1,a_q)\), by the two-layer calculation in \S\ref{sec:7.1}. There is no restriction at
+steps of ratio two.
+\end{enumerate}
+
+\end{thm}
+
+In particular, \emph{any number and placement of gaps} are allowed if each order from 32 up
+occurs at most twice, with unrestricted lower orders. Indeed \(t(128)\le7+6=13\), and as the
+height doubles at most two more directions are added. Together with \S\ref{sec:7} the
+theorem includes every graph through order 256 without any count restriction.
+
+For a length \(d\) on \(C_H\), the sum of the endpoints of \(\{x,x+d\}\) is \(2x+d\bmod H\).
+Each sum of the right parity occurs on exactly two edges of this length, translates by
+\(H/2\) of one another. We call points differing by \(H/2\) \emph{antipodes}. The two outer
+interfaces of a strip will handle even and odd lengths separately. The middle interfaces
+must then be filled without exhausting the reserves.
+
+\subsection{Initial rows of orders 4 through 32}\label{sec:6.1}
+
+\begin{lem}[Initial rows]\label{lem:seeds}
+Take \(h=4,8,16,32\) and any generating simple list \(M\) in \(1,\ldots,h/2-1\). There are
+an HD \(W_d\) indexed by \(d\in M\), two matchings \(A,B\) each meeting each \(W_d\) on an
+edge of length \(d\), and two distinct residues \(j,j'\) of the same parity modulo \(h\),
+with the following properties.
+
+\begin{enumerate}
+\item \(A\cup B\) on the active vertices is a path of \(2|M|\) edges.
+\item In a two-layer strip with return 1 the wire colour after switching on \(A\) is a tour.
+\item For each \(r=j,j'\), every \(W_d\) has an edge outside both matchings with endpoint
+sum in \(\{r-1,r\}\bmod h\). It must be of the original length \(d\) of that tour.
+\end{enumerate}
+
+\end{lem}
+
+The verification uses \code{seed\_check} in the companion. Here is how to reproduce it. The
+table gives the number of generating subsets and the number using a multiplier other than 1
+in the search.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Height & Generating subsets & Nonidentity multiplier\\
+\midrule
+4 & 1 & 0\\
+8 & 6 & 0\\
+16 & 120 & 0\\
+32 & 32,640 & 57\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Enumerate nonempty masks on the allowed lengths, skipping just those without odd positions.
+The count is \(2^{h/2-1}-2^{h/4-1}\). Try odd multipliers in increasing order. In the
+multiplied coordinates take the alternating path of \S\ref{sec:1.5}. To find row words, try
+each unit \(u\) as donor, keeping the other units natural. Divide by \(u\), take the even
+lengths modulo inversion, and divide those lengths by their common power of two \(m\) to
+obtain the child list at height \(h/m\). Generate its words recursively, requiring both
+edges of the child path in the designated colours for \(m>2\), just the first matching for
+\(m=2\). Lift identical rows by the alternating switches. The recursion stops at natural
+cycles. Try all translations of the resulting donor block, taking the requested edges back
+by \(u^{-1}\) and tracking positive tails in the canonical unsigned direction. A bit mask
+intersects the permissible shifts. This search only needs to find witnesses.
+
+Undo the initial multiplier before the final tests. For every word verify the vertex
+permutation. Set one bit for each used canonical tail and require all bits of every length.
+There are exactly \(h|M|\) edges, so this also proves uniqueness. Check the endpoints,
+lengths and ownership of both matchings, and trace their union from one end to the other,
+counting all active vertices. Construct the auxiliary two-layer wire graph explicitly and
+traverse its \(2h\) vertices. For each word compute its remaining \emph{own-length} sum set
+\(Z_d\) after deleting its two marks. Intersect \(Z_d\cup(Z_d+1)\) over all words and check
+directly for a pair of the same parity. These checks are independent of the search
+heuristic. The extension in \S\ref{sec:6.2} uses just properties (1)--(3).
+We also record that the construction above leaves all but at most one unit natural, as
+needed at height 32 in \S\ref{sec:9.6}.
+
+\subsection{From a marked row to the next occupied order}\label{sec:6.2}
+
+Let \(h\) be an occupied order and \(mh\) the next occupied order. Here \(m\ge2\) is a power
+of two. Assume the row admits the data of Lemma~\ref{lem:seeds}, with the same three
+properties if \(h>32\). We will first use this step for the largest occupied \(h\le32\).
+Work initially in the subgroup of order \(mh\). Normalize one of its units to 1 and set
+aside the other units as natural tours. Dividing all the remaining steps by \(m\) gives the
+row list on \(C_h\). Use its HD in all \(m\) layers and switch on \(A,B,A,\ldots,A\). Since
+\(m\) is even, each inserted pair of layers gives inverse passages on the free positions by
+property 1, along the path (the unique deficiency at one end leads to that at the other, and
+all inactive positions pass straight through). The wire colour is therefore a tour by
+property 2.
+
+Call this colour and the other unit tours the first class and all joined horizontal tours
+the second class. The first class retains every sum congruent to \(-1\bmod 2m\), from the
+unused seam of the donor and from the odd natural steps. For \(r=j,j'\) and \emph{any}
+\(0\le i<m/2\), each second-class tour has an edge of sum
+\[
+2i+mr\bmod mh .
+\]
+Use layer \(i\) for an inner sum \(r\), or layer \(i+m/2\) for an inner sum \(r-1\).
+Property 3 protects the edge in either layer.
+
+If there is another occupied order, choose the \emph{sign} of the next unit \(u\) so that the solution \(i\bmod m\) of
+\begin{equation}\label{eq:4}
+2i\equiv -1-u-mj\bmod 2m
+\end{equation}
+lies in \(0,\ldots,m/2-1\). Indeed changing the sign replaces \(i\) by \(m-1-i\) modulo
+\(m\). Thus neither of the two layers used in the sum formula needs to wrap. Put \(S=2i+mj,\
+T=2i+mj'\) modulo \(mh\). They are distinct even sums and congruent modulo \(2m\). Every
+second-class tour retains \(S,T\), and every first-class tour retains \(S+u,2S+u-T\), both
+congruent to \(-1\bmod 2m\).
+The sums in this calculation are always sums on edges of the original length of the
+corresponding colour. This qualification will be essential when the next step is a
+doubling.
+
+\subsection{Using both outer interfaces}\label{sec:6.3}
+
+Suppose we have an HD on \(C_H\), indexed by the original unsigned lengths \(0<d<H/2\), with
+the following reserves in each colour. A reserve of colour \(d\) must be an edge of length
+\(d\). Here \(u\) is a chosen signed incoming unit in \(C_{mH}\), and \(S,T\) are different
+even sums modulo \(H\).
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Length \(d\) & Sum to spend & Sum to keep\\
+\midrule
+even & \(S\) & \(T\)\\
+odd & \(S+u\) & \(2S+u-T\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Take one marked edge of each indicated sum per label. We call the edge to be spent the
+\emph{charge} and the other the \emph{kept edge}. Set aside all new units other than \(u\)
+as natural tours. Use copies of the HD at
+\[
+L(x)=mx,\qquad R_i(x)=iu+m(S-x),\qquad 1\le i<m.
+\]
+Each copy uses old directions multiplied by \(m\). For an even label with spend edge \(xy\),
+exchange its copies at \(L,R_1\) for \(L(x)R_1(y),L(y)R_1(x)\). These are forward wires from
+\(L\). For an odd label make the same exchange at \(L,R_{m-1}\), where the wires are forward
+from \(R_{m-1}\). The designated sums give precisely these wire displacements. Within one
+interface a charged height determines the other endpoint by its sum, so no wire is charged
+twice. When \(m=2\) the two interfaces are still distinct. Each old colour has joined two
+copies.
+
+The wire colour is a tour at this point. Suppress the straight paths on
+\(R_1(x),\ldots,R_{m-1}(x)\), identifying their ends as one vertex \(R(x)\). For \(m=2\)
+there is nothing to suppress. The result is exactly the exchanged graph in the two-layer
+model with
+\[
+L(x)=2x,\qquad R(x)=2S+u-2x \pmod {2H}.
+\]
+Indeed the original external adjacencies have the same height equations in both models. In
+directed \(+u\) order the two charged starts of each pair sum to \(2S\bmod 2H\), for either
+parity. In cyclic ranks these pairs are chords of the same reflection, hence noninterlacing
+(their straight chords are parallel). The caps join tails to tails and heads to heads. The
+reversal calculation in the preliminaries proves the assertion. Expanding the paths loses no
+vertices.
+
+In the actual graph the two spent wire sums for length \(d\) are
+\[
+m(S\pm d)+u\quad(d\ {\rm even}),\qquad
+m(S+u\pm d)-u\quad(d\ {\rm odd}) \pmod {mH}.
+\]
+For \(m\ge4\) the two families lie in distinct residue classes \(u,-u\bmod m\), and within
+each class by the distinct signed lengths modulo \(H\). For \(m=2\) they all have the form
+\(2S+u\pm2d\) and are still distinct. Exactly two donor wires have each odd sum, with starts
+differing by \(mH/2\). Therefore every odd sum is still available.
+
+Set
+\begin{equation}\label{eq:5}
+S'=mT,\qquad T'=m(2S+u-T)\pmod {mH}.
+\end{equation}
+They differ since \(2S+u-2T\) is odd. In copies \(L,R_{m/2}\) each kept edge gives exactly
+these sums, interchanged in the odd case. For any next incoming unit \(v\) request the sums
+\(S'+v,2S'+v-T'\) in the current donor. This completes the step for \(m=2\).
+To see the induction explicitly, an edge of sum \(b\) has sum \(mb\) in \(L\) and
+\(m(2S+u-b)\) in \(R_{m/2}\). Substituting the two possibilities \(T\) and \(2S+u-T\)
+interchanges these values. At height \(mH\) every old label \(md\) is even. Thus it needs
+exactly the two sums in \eqref{eq:5} regardless of its earlier parity.
+
+\subsection{Filling the middle}\label{sec:6.4}
+
+The remaining exchanges must attach all intermediate copies to each old colour.
+Figure~\ref{fig:dyadic} shows why each colour has just a path of copies to join, even when
+the choice of the outer interface varies from one colour to another.
+For \(m\ge4\) the \(m-2\) interfaces between the \(R_i\)'s are straight in their common
+height names. For each of the two requests on the donor protect one surviving wire of that
+sum. If internal, forbid its height. Choose vertex-disjoint triples in the height HD, one
+per colour, avoiding the at most two forbidden heights and omitting the kept \emph{edge} in
+the respective colour. The cost at the last choice is at most \(9(t(H)-1)+6+2\) starts,
+proving sufficiency of test 2.
+
+Use a positive even alternation on the two edges of each triple over all the middle
+interfaces. The preliminary calculation allows the phase to be chosen successively to keep
+the wire colour connected. More explicitly, before a choice the three paths through the
+middle are still intact. Cut them out, keeping the six ports, and apply the pairing
+calculation. One apparent hazard is that an end cap might coincide with a cap already
+installed on an outer interface. Such a choice would give a two-edge circuit on those two
+ports in the abstract pairing calculation. Hence a connectivity-preserving choice never asks
+for that edge a second time. This proves legality even if a triple uses the spend edge.
+Every old colour uses the links between successive \(R_i\)'s and just one link to \(L\), a
+tree. Each exchange thus merges separate copies, with the two kept edges protected. The
+donor keeps its requested sums, and the unused units allow every odd sum. All hypotheses of
+\S\ref{sec:6.3} have been restored.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.7cm,y=1.3cm,thick]
+\foreach \i/\t in {0/L,1/R_1,2/R_2,3/R_3,4/R_4,5/R_5,6/R_6,7/R_7}{
+  \node[inner sep=3pt] (c\i) at (\i,0) {\(\t\)};
+}
+\draw[ink] (c0)-- node[below,font=\footnotesize]{even} (c1);
+\foreach \i/\j in {1/2,2/3,3/4,4/5,5/6,6/7}
+ \draw[black!65] (c\i)--(c\j);
+\draw[ink] (c7) to[out=140,in=40,looseness=.37]
+ node[above,font=\footnotesize]{odd} (c0);
+\foreach \i in {1,3,5}
+  \draw[copper] (\i,-.26) -- (\i,-.36) -- (\i+2,-.36) -- (\i+2,-.26);
+\node[below,font=\footnotesize] at (4,-.39) {protect the kept edges};
+\end{tikzpicture}
+\caption{The copies for \(m=8\). A colour uses exactly one of the two
+links at \(L\), according to the parity of its old length, and every
+link along \(R_1,\ldots,R_7\). The brackets show the pairs of middle
+interfaces. The second bracket has \(R_4\) as its middle copy.}
+\label{fig:dyadic}
+\end{figure}
+
+\subsection{Independent pairs of interfaces}\label{sec:6.5}
+
+One can choose a new packing for each pair of middle interfaces
+\((1,2),(3,4),\ldots,(m-3,m-2)\), using indices of the left \(R\) bank. At a new pair all
+three strands for each triple there are still intact. The exterior pairing can include caps
+in the first bank from the preceding pair. The common-pair exclusion in \S\ref{sec:6.4}
+prevents reusing them. The tree and connectivity arguments therefore continue to hold. The
+bank \(R_{m/2}\) is strictly inside a single pair because \(m/2\) is even. It suffices to
+protect each kept edge in that pair.
+
+The two new requests in the donor differ by \(T'-S'\) up to sign. This is an odd multiple of
+\(m\). The interface of a sum \(b\) is determined by
+\[
+b\equiv (2i+1)u\pmod {2m},
+\]
+since any forward start there is \(iu\bmod m\). Thus the two requests are separated by
+\(m/2\) interfaces. They cannot be in the same middle pair. On an outer interface the
+requested sum survives automatically by \S\ref{sec:6.3}. On an internal one the two wires of
+the requested sum are still available before treating that pair, and their heights differ by
+\(H/2\). Hence for each pair separately it suffices that the triple packing \emph{does not
+cover both} heights of one designated antipodal pair. The packing may depend on that pair.
+This is the form used for test 3 in \S\ref{sec:7}.
+
+Prescribing one forbidden height in each pair only costs three starts. In particular the
+sufficient inequality of test 2 can be weakened to \(9t(H)<H+4\), using at most
+\(9(t(H)-1)+3+2\) exclusions.
+
+\subsection{Rebuilding at a height with many units}\label{sec:6.6}
+
+For test 4 we may discard the previous decomposition. Normalize the incoming unit on
+\(C_{mH}\) to 1. We construct the analogue of \S\ref{sec:6.1} on \(C_H\), with \(j=0,j'=2\).
+We may suppose test 2 fails. Then the largest length \(d_1\) is at least 3. Use the path
+\(P\) of \S\ref{sec:1.5}. The marks avoid \(0,\pm1,\pm2\) in endpoint sum. In fact if \(t\)
+lengths occur, then the positive-arm sums \(p_i=z_{i-1}+z_i\) satisfy
+\begin{equation}\label{eq:6}
+t\le p_i\le 2d_1-t+1\le H-t-1.
+\end{equation}
+Indeed the smaller endpoint is at least \(\lfloor i/2\rfloor\), the larger at most
+\(d_1-\lfloor(i-1)/2\rfloor\), by the integral strict nesting. Use \(d_i\ge t-i+1\). The
+reflected sums have opposite signs. Here \(t\ge 3\). It suffices to preserve the two marks
+of each label in its own colour, with extra sums \(0,2\) for even labels and \(-1,1\) for
+odd ones.
+
+Use one unit per nonempty block as counted by test 4. Unassigned units remain natural. For
+the improved allocation at \(H/2\) use \S\ref{sec:7.1}. Otherwise, for a block of \(\ell\)
+steps of order \(q\ge8\), normalize its unit, and use the path construction on \(H/q\)
+columns of height \(q\). Put one marked unit edge on the seam. As in \S\ref{sec:1.5} the
+other marked unit edge and all marked horizontal edges cost at most \(6\ell\) path
+translations. Protecting one representative of each requested unit sum costs at most
+\(4\ell\) more (transport all requests under the normalization). This works for \(q\ge16\).
+At \(q=8\) the block is a singleton and the \(6\ell\) estimate suffices. Indeed each
+interface spends at most two wires of neighbouring heights in the horizontal unit order,
+never an antipodal pair. Hence there is still an edge of every odd sum. For every \(q\) each
+horizontal colour keeps an edge of every even sum. The two representatives are antipodal
+translates in the same column. At most two edges of that length are lost there. If two are
+lost their positive starts differ by an odd number of heights, because the two cut edges are
+reflections of each other about the translated origin and the step is odd. They cannot be
+antipodal.
+
+Here are the details at \(q=4\), including how to handle a variable seam in the extension
+argument. After normalizing the block unit, the steps are \(1,M\) on \(C_{4M}\) with \(M\)
+even. The two marked donor starts have opposite parity because reflected edges have starts
+\(x,-x-1\) up to common translation. At most one of the two marked pairs can meet
+internally, since only the two edges of the longest length of \(P\) meet each other. We
+prove the following assertion for these conditions. Use a cyclic strip on \(M\) columns with
+one uncut interface and one switch on each other interface. Each switch cuts two successive
+heights. Require the two horizontal starts cut within any column with two cuts to be
+neighbours on \(C_4\). Then both tours can be made spanning while preserving the four marked
+edges. The neighbour condition again guarantees an edge of every sum of the appropriate
+parity.
+
+Translate one marked donor start to 0, ordering the starts to make the other odd in
+\(1,\ldots,2M\). For second start 1 require the horizontal marks to have disjoint endpoints.
+Otherwise any distinct pair is allowed. For \(M=2,4,6,8,10,12,14\), \code{four\_special}
+checks respectively 48, 464, 1,632, 3,936, 7,760, 13,488 and 21,504 constraints. A word of
+\(M-1\) starts \(r_i\) in \(C_4\) with consecutive differences \(\pm1\) cuts the wires
+starting at \(i+Mr_i,i+M(r_i+1)\) and the horizontal edges starting at \(i+Mr_i,i+1+Mr_i\),
+with coordinates reduced modulo \(4M\). Check the two resulting cycles by traversal and use
+all translates of successful words to cover constraints.
+
+For \(M\ge16\) forbid all columns of marked endpoints, at most six. In cyclic order choose
+two consecutive free columns such that at least one of their two outside neighbours carries
+no horizontal mark. Indeed a run of three allows this, and if all free runs have length at
+most two there are at least four runs of length two (at least ten free columns in at most
+six runs). At most two such runs can directly follow a column with a horizontal mark. Delete
+the chosen pair and contract the straight passages there. This gives a strip with the same
+return on four heights. The starts retain their parity differences, since the deleted length
+per lap is even. Mark incidences are unchanged. Apply the induction hypothesis.
+
+If the bridging interface carries a switch with start \(r\), replace it in straightened
+coordinates by \(r,r+1,r\). The three-switch identity preserves the wire colour, and all
+outer cuts agree with the original ones. If it is uncut, leave the new seam at the end
+opposite the neighbour free of horizontal marks. At the other two interfaces use the two
+phases of an alternation on three consecutive heights. The wire calculation in the
+preliminaries gives a successful phase. At the surviving neighbour with a pre-existing
+switch of start \(s\), choose the triple so one option is \(s\) and the other is \(s+1\), in
+the neighbour's coordinates. The option repeating \(s\) has a common pair with the exterior
+pairing, so the successful option is the neighbour \(s+1\). If there is no pre-existing
+switch either successful choice works. The seam carries the original displacement. In both
+constructions the horizontal switches join the cycles along the open path, and no marked
+edge is lost. This proves the four-row assertion.
+
+We now have the two path matchings and both extra sums at height \(H\).
+Section~\ref{sec:1.5} gives the required two-layer wire property, so \S\ref{sec:6.2} applies
+with \(h=H\).
+
+\subsection{Induction}\label{sec:6.7}
+
+Start with the HD of the largest occupied order at most 32 if there is one. If a larger
+order follows, apply \S\ref{sec:6.2} to it. If no small order is present, all directions at
+the least occupied order are natural tours and allow arbitrary distinct even \(S,T\) for the
+next unit. At every further step use \S\ref{sec:6.3} for ratio two,
+\S\S\ref{sec:6.3}--\ref{sec:6.5} for test 2, \S\ref{sec:7} for test 3, or the fresh
+construction of \S\ref{sec:6.6} for test 4. An odd change of coordinates can always be
+lifted to a larger cyclic 2-group. The sign chosen at a fresh construction is allowed since
+the direction is unsigned. Additional units at each step give their own natural cycles. At
+the last step no further reserves are needed. This proves Theorem~\ref{thm:tests} subject to
+the independent verification at height 64 below.
+
+\section{The extension at height 64}\label{sec:7}
+
+\begin{prop}[Height 64]\label{prop:64}
+At a gap after 64 every input admits the extension with reserves for arbitrary continuation.
+\end{prop}
+The proof uses only \srefs{6.1}{6.6}. Once this step is established,
+Theorem~\ref{thm:tests} covers all groups through order 256, since a gap after an order
+greater than 64 would end at 512 or higher.
+
+\subsection{Four units suffice at height 64}\label{sec:7.1}
+
+Normalize the incoming donor to 1. Take the path \(P\) on \(C_{64}\) from \S\ref{sec:1.5}.
+We will protect both reflected marks of every label in its own colour. Give a distinct unit
+of \(C_{64}\) to each nonempty proper order \(4,8,16,32\), keeping all remaining units
+natural. In a block normalize its own unit to 1 by multiplication, transporting the marks
+with it. Each pair of positive starts of step \(d\) is of the form \(x,-x-d\). No
+translation has been applied to the marks. Work back in the original coordinates after each
+block.
+
+At order 4 use \S\ref{sec:6.6}. At order 32 the lengths after the block normalization are
+\(2r\) for distinct odd \(r\in[1,15]\). Use two layers with vertex names \(2x+i\). For each
+\(r\) choose an edge in \(C_{32}\) of length \(r\) and common odd sum \(\sigma\), with its
+two possible choices differing by translation by 16. They give a matching for any choices,
+since one endpoint and \(\sigma\) determine the edge. These chords do not interlace in
+cyclic height order. Thus the switches on the one open interface give a wire tour. Each
+horizontal natural cycle joins its copy.
+
+We must avoid the projections onto the rows of both marked edges of that length and avoid
+the vertex \(z\) whose wire is marked. There is just one such wire on the open interface as
+the two marked unit starts have opposite parity. The two options for a length cannot both
+use \(z\). If both are excluded by the reflected marks, the marks must themselves be
+antipodal translates. Indeed both marks lie in the same layer. This means that their
+endpoint sums in \(C_{64}\) agree. In the original \(P\), equality requires the positive sum
+to be 32, by \eqref{eq:6} and reflection. This may happen for many lengths. But after unit
+scaling the common sum is still 32. It gives \emph{at most two} exclusions for \(\sigma\),
+according to which layer contains the marks, by dividing \(32-2i\) by two for \(i=0,1\). If
+a mark blocks one choice and \(z\) the other, that mark meets \(2(z+16)\) or \(2(z+16)+1\)
+in the physical 64 vertices. At most four marks of the path meet those two vertices, each
+excluding just its projected sum. At least one of the 16 odd \(\sigma\)'s remains. No two
+used heights are antipodes, since their partners would then be antipodes as well, giving
+equal lengths. Thus the block donor still has every odd sum and the horizontal colours every
+even sum before deleting the path marks.
+
+The same two-layer calculation works for the whole order-\(H/2\) block at any \(H\ge64\).
+Replace \(64,32,16\) by \(H,H/2,H/4\), respectively, throughout those two paragraphs, with
+\(d_1\le H/2-1\), positive-arm sums at most \(H-3\) and \(H/4\) odd choices of \(\sigma\).
+The bound of six exclusions is unchanged. This proves the improved allocation in test 4.
+
+For \(q=8,16\) a singleton is covered by \S\ref{sec:6.6}. For two or more lengths of that
+order the following small independent-demand check is used. Put \(g=64/q\). After
+normalization the list is \(1,gM\) for any subset \(M\) of the odd lengths less than
+\(q/2\). For \emph{every} choice, independently per length \(d\), of two different starts
+\(x,-x-d\), there is a labelled HD retaining the corresponding edges. Each nonunit colour
+has every even sum, and the donor lacks at most 4 odd sums if \(q=8\), at most 3 if
+\(q=16\). These bounds refer to the state before deleting the marked edges.
+
+Here are the complete finite instructions for \code{group64}. Enumerate matchings \(A\) on
+\(q\) having one edge of each length of \(M\), with first positive start 0. In this list,
+indexed from zero, for offset \(b=1,\ldots,59\) take a matching at index \(j\) and the
+translate by \(b\) of that at \(j+7b\) cyclically. Skip intersecting edge sets and first
+matchings failing the two-layer wire test. Use the two matchings alternately on the \(g-1\)
+open interfaces with natural horizontal rows. Discard unsuccessful trials. Check the full HD
+by traversal and edge inventory. Count the available sums by folding the positive-tail masks
+in half. Retain up to 50 successful HDs subject to the indicated sum bounds. The method of
+finding examples has no bearing on the implication below.
+
+For each length and pair of marked starts take the bit set of all (HD, translation) choices
+covering both. For a positive-tail mask \(B_d\) in one HD this is the intersection of its
+two cyclic shifts by \(-x,x+d\), using the convention that the shift of the demands is
+recorded. Intersect across lengths. The check requires a nonempty result for every tuple of
+demands. For efficiency identical bit sets may be identified. The last two demands are
+tested together by taking the union, over surviving choices, of the Cartesian products of
+demands each choice serves. This must be the entire product. The numbers of distinct input
+tuples after identifying equal masks are as follows.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\(q\) & \(\lvert M\rvert\) & Lists & Tuples per list\\
+\midrule
+8 & 2 & 1 & 30,752\\
+16 & 2 & 6 & 30,752\\
+16 & 3 & 4 & 953,312\\
+16 & 4 & 1 & 29,552,672\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the reserves consider the 32 pairs of sums \((j-1,j)\) with \(j\) even. At least \(t-1\)
+of these pairs avoid all marks, by taking both entries in \([1-t,t-1]\) and using
+\eqref{eq:6}. Also at least \(32-2t\) avoid them by counting the marks. The larger bound is
+at least 10 for every integer \(t\). At most seven further pairs are lost to the two blocks
+above, so at least two remain. Sections~\ref{sec:1.5} and~\ref{sec:6.2} finish the step. The
+count uses no monotonicity of the positive-arm sums. For example, lengths \(31,30,29\) give
+sums \(31,32,31\), so the sums may repeat.
+
+\subsection{One, two or three units with arbitrary continuation}\label{sec:7.2}
+
+Use \S\S\ref{sec:6.1}--\ref{sec:6.2} to build the height-64 row, normalizing one of its
+units to 1. When \(t(64)\le7\), test 2 already suffices. Otherwise the subset \(D\) of even
+lengths has at least five members. The other units at this height are natural. We use the
+following reduction by odd multipliers \emph{before} building the row.
+
+For a set \(U\) of three unsigned odd lengths, divide by each of its elements in turn and
+take the lexicographically least sorted triple of unsigned lengths. This leaves 1 and one of
+35 pairs \((a,b)\). The check \code{oddreps} enumerates the \(\binom{16}{3}\) triples and
+checks also that for every odd \(k=3,5,\ldots,31\), at least one of \(k\) and its unsigned
+inverse occurs in such a pair. Thus with two units normalized to \(1,k\) we may, if
+necessary, change which unit is the donor, and check a triple containing the actual two.
+With one unit any pair can be used. Unneeded natural triples in the packing are simply
+discarded. All switches are carried out for the actual input only. Multiplication permutes
+the even subsets and preserves antipodes.
+
+For each of the \(2^{15}-\sum_{j=0}^4\binom{15}j=30,827\) even subsets \(D\), write
+\(g=\min_{d\in D}\gcd(64,d)\) and \(h=64/g\). Apply \S\ref{sec:6.1} to \(D/g\) and
+\S\ref{sec:6.2} to the unit 1 with these even lengths. Reconstruct the entire HD and check
+its inventory. For each \(0\le i<g/2\) fix in every even colour the lexicographically first
+kept edge (write the smaller endpoint first) of sum \(T=2i+gj'\). This gives 30,856 row and
+index choices. The finite certificate \code{prove64} verifies the following statement for
+each choice and each of the 35 additional pairs, in total \emph{1,079,960} configurations.
+
+\begin{itemize}
+\item The triples in colour 1 at starts 0 and 32 in the returned cyclic word have disjoint
+edge sets. Either can be required.
+\item For either requirement and any \(x=0,\ldots,31\) there is a disjoint triple per
+colour, with no fixed kept edge of an even colour used, such that the union misses \(x\) or
+\(x+32\).
+\end{itemize}
+
+Here are details of the finite proof. In the cyclic word of each even colour enumerate all
+consecutive triples excluding the two starts using its kept edge. Do the same without
+exclusions in the natural extra colours. Represent a triple by its vertex mask. Starting
+with the forced triple, obtain disjoint choices on the even colours by cyclic variations of
+greedy selection. For each additional pair, append disjoint triples of those two natural
+cycles. If the resulting mask is \(B\), the only constraints this witness can fail are the
+set bits of \(B\mathbin{\&}\lfloor B/2^{32}\rfloor\), where the ampersand denotes bitwise
+intersection. Intersect these masks, starting with all 32 bits, separately for every
+additional pair and every forced choice. This certifies exactly the indices removed. For
+each forced choice and additional pair with any bits still set, take each such bit
+separately. Block one of its two vertices and find a disjoint packing with that vertex
+absent. All these tests succeed. The number of calls to this last search depends on witness
+selection. The proof requires that each such search succeed. Only a witnessed packing
+removes an obligation.
+
+For the actual incoming unit choose the sign and \(i\) in \S\ref{sec:6.2}. In colour 1 fix
+one kept edge of the required odd sum. At least one of the two forced triples avoids that
+edge. In each middle pair apply the verified packing for this forced choice, using the
+antipodes specified in \S\ref{sec:6.5} if present. In a natural extra colour, the two
+possible kept edges have disjoint endpoints. A triple cannot use both. Choose the kept edge
+after fixing the packing for the pair containing \(R_{m/2}\). The copy at \(L\) is safe
+since its spend edge has a different sum. Thus the two required copies survive in every
+colour. Sections~\ref{sec:6.3}--\ref{sec:6.5} now complete this step with all the reserves
+for subsequent steps. This proves Proposition~\ref{prop:64} and completes the proof of
+Theorem~\ref{thm:tests}. \hfill\(\square\)
+
+\section{Matching two levels of high multiplicity}\label{sec:8}
+
+At height \(H\) there may be nearly \(H/4\) even directions but only one odd direction. It
+is useful to look at the odd directions \emph{one level earlier}. If they are numerous, a
+prescribed path can be built on \(H\) by doing the work on \(H/2\). If both counts are
+small, a separate packing argument applies.
+
+\subsection{A block with prescribed edges}\label{sec:8.1}
+
+\begin{lem}[Prescribed edges in a block]\label{lem:block}
+Let \(n=gq\) be a power of two, \(g\ge 2\), \(q\ge8\). Use one unit as donor and take \(1\le
+\ell\le q/8\) further directions of exact order \(q\). In the resulting HD we can keep
+\emph{two arbitrary edges of the donor and three arbitrary edges of each other direction} in
+their own colours. Moreover every colour still has an edge of its own length of every
+endpoint sum of the right parity. Marks count as available here.
+\end{lem}
+
+Normalize the donor to 1. The horizontal lengths have the form \(gr\) with \(r\) odd. Use
+the natural cycles at height \(q\). The \(q/4\) odd unsigned classes have representatives
+\[
+r_i=(-3)^i\pmod q,\qquad 0\le i<q/4.
+\]
+Indeed \(3^{2^j}-1\) has 2-adic valuation \(j+2\) for \(j\ge1\), starting with 8 and gaining
+one at each squaring. No positive power of 3 is \(-1\bmod8\). The indicated order modulo
+sign follows. The representatives can also all be negated together.
+
+Choose a common odd sum \(\sigma\bmod q\). For each represented \(r\) choose either lift of \(2x+r=\sigma\), and take
+\[
+I_r=\{x,x+r\},\qquad J_r=\{x+r,x+2r\}.
+\]
+Use \(I,J,I,\ldots,I\) on the open interfaces. Both lists are matchings even modulo \(q/2\).
+Indeed in the coordinates \(2y-\sigma\pmod q\) the pairs are \((-r,r)\) and \((r,3r)\). The
+first point of \(I_{r_{i+1}}\) has coordinate \(3r_i\) since \(r_{i+1}=-3r_i\). Each
+component on the actual heights is a path of even edge length. To see this, follow \(I_r\)
+into \(J_r\), continuing only if the next initial point agrees in the actual lift. A circuit
+would need the full orbit. In coordinates \(2y-\sigma\bmod 2q\) on shared points the
+successive multiplier would be \(-3\), but
+\[
+(-3)^{q/4}=1+q\pmod{2q}.
+\]
+Thus even a full orbit cannot close. Inserting a pair of interfaces transmits the positions
+missed by \(I\) to themselves by the path calculation of \S\ref{sec:6.2} applied component
+by component. On a single interface the chords of sum \(\sigma\) are noninterlacing. This
+proves connectivity. No interface cuts two antipodal wires, and the two horizontal cuts of a
+label in a column, when both present, are adjacent. Antipodal translates of a fixed
+direction are the two representatives of each sum. This proves the assertion about sums.
+
+Put one prescribed donor edge on the seam. Fixing the positions of the columns leaves at
+most one wire to avoid, say at height \(z\). Count bad lifts using one fixed sign of \(r\)
+as reference. With the forward continuation, a horizontal mark of projected start \(y\)
+forbids \(x=y,y-r\). With the backward continuation the same first edge is traversed from
+\(x+r\) to \(x\), and the second edge is \(\{x,x-r\}\). A mark therefore forbids
+\(x=y,y+r\). The wire forbids \(z,z-r\) on an \(I\) interface. On a \(J\) interface it
+forbids \(z-r,z-2r\) for forward continuation and \(z,z+r\) for backward continuation. These
+are upper bounds, so a horizontal mark may be charged for both lists even in an end column.
+
+There are at most eight forbidden starts counted with multiplicities. A bad sum requires two
+antipodal starts, so at most four sums fail for this length. In fact if four fail, all eight
+charges must be used and their multiplicities modulo \(q/2\) must all be even. This cannot
+happen for both global signs. After translating the backward list of forbidden starts by
+\(-r\), the horizontal contributions agree. The wire contributions are a pair of consecutive
+positions in step \(r\) and its shift by one such step, different modulo \(q/2\) since
+\(q/2\ge4\). If some charges coincide, their multiplicities still count in this parity
+argument. If there are fewer than eight charges, strictness already holds. Pick a sign
+giving strictness for just one length. The total number of excluded sums is at most
+\(4\ell-1<q/2\). At any remaining sum choose the lifts independently. This proves the block
+assertion.
+
+\lead{Rebuilding at the current order} At \(H=2^a\ge128\) a fresh construction of \S\ref{sec:6.6} is possible whenever
+\begin{equation}\label{eq:7}
+a_H\ge 2a-6.
+\end{equation}
+Use one donor for order four by \S\ref{sec:6.6}, one for order \(H/2\) by \S\ref{sec:7.1},
+and at most two for each of the other \(a-4\) orders. Empty blocks cost nothing. Every donor
+and every other label retains all sums, as well as the two path marks. Equation \eqref{eq:6}
+gives the two reserve pairs when the sparse test fails. The construction uses at most
+\(2a-6\) nonnatural unit colours even when more units are present.
+
+\subsection{The four-height block with isolated constraints}\label{sec:8.2}
+
+We need a little more flexibility when order four lies two steps below the path. Write the
+block as lengths \(1,g\) at order \(4g\), with \(g\) even. Put a seam anywhere. On the other
+\(g-1\) interfaces take one turn of start \(b_i\in C_4\) in straightened heights. \emph{Any}
+choice alternating in parity gives an HD retaining all sums.
+
+In fact adjacent starts differ by \(\pm1\). A backtrack \(b,c,b\) reduces to \(b\) on the
+wire colour by the three-strand identity. A remaining monotone run of five consecutive
+starts reduces to the first start. In coordinates starting at 0, the two free points 2 and 3
+are sent, after each consecutive pair of further turns, first to 0 and 1 and then back to 2
+and 3 respectively. This holds for either sign. Each intermediate row has two touching caps,
+so no closed component is suppressed. For a remaining run of one or three switches the last
+start is 0 or 2 respectively. After the seam of displacement 1, the final cap and the
+initial cap therefore touch at one point, and the two free connections close a single cycle.
+The verifier also tests the resulting cycles for the even values of the period through ten.
+The horizontal colour joins along the open column path. The adjacent cuts retain all sums as
+before.
+
+For the following prescription take \(g\ge4\), as in all its applications. A wire mark
+restricts one interface, and an original horizontal mark the two interfaces incident to its
+column. Call these their incident interfaces, including the seam if applicable. After
+choosing the seam and an initial parity we have two independent choices at each open
+interface. Each mark there costs at most one of those choices. We can accommodate up to two
+marks of each kind provided the two kinds have disjoint incident sets, \emph{and if both
+kinds have internal overlaps then the horizontal marks occupy different columns}. If the
+wire marks share an interface, put the seam there. For two horizontal marks in different
+columns with a shared interface, choose a permissible start at their shared interface before
+setting parity, or put the seam there if still free. If the two horizontal marks are in the
+same column, put the seam on one side of that column and at the remaining side choose an
+allowed start first, thereby setting the alternating parities. This works because there are
+four starts before prescribing parity. Extra marks each incident only to interfaces disjoint
+from all the others are allowed as well.
+
+\subsection{Rebuilding from the preceding order}\label{sec:8.3}
+
+Let \(H=2h=2^a\), \(h=2^b\ge256\). A fresh path step at \(H\) is also possible whenever
+\begin{equation}\label{eq:8}
+a_h\ge B=\max(9,2b-5).
+\end{equation}
+Here and below the count \(a_h\) always means exact order \(h\). Assume the sparse test
+fails. Normalize the external unit to 1 for the path \(P\) on \(H\). Choose any order-\(H\)
+label \(u\) as donor in building this path row, setting the other units aside. We must
+realize the two physical marks of each label of \(P\) in their designated tours. The
+remainder of this subsection constructs that row from two copies of the graph at \(h\).
+
+The doubling is the one in \S\ref{sec:6.3} with
+\[
+L(x)=2x,\qquad R(x)=2S+u-2x\pmod{2h},
+\]
+for \(S\) even modulo \(h\). Each old label \(d\) is charged on an edge of sum \(S\) for
+even \(d\), of sum \(S+u\) for odd \(d\). Each charge has two antipodal choices. Its two
+physical copies have endpoint sums \(2S,2S+2u\) in some order. The marks on \(2d\) are in
+the same physical layer by reflection. Their projections to that layer are independent of
+all other labels. We will choose the same charged edge in both copies, allowing different
+HDs when specified. The degree, tree and noncrossing calculations of \S\ref{sec:6.3} require
+only this agreement.
+
+Assign one unit of \(C_h\) to order four if present, and at most two per order from 8
+through \(h/2\) in blocks of \S\ref{sec:8.1}. At most \(2b-5\) are needed. In selecting the
+order-four donor \(w\), write \(g=h/4\). Within either physical layer use columns of step
+\(w\) and kernel of order four. We require that the projected path marks on \(w\) and on
+\(g\), when in the same layer, have disjoint incident interfaces. In physical coordinates
+the two order-four marks occupy at most two residues modulo \(2g\), one per mark. Each
+residue has four vertices of \(C_H\), with at most eight incidences on \(P\), of which at
+least two are already accounted for by the order-four mark. A clash needs an endpoint of a
+marked \(2w\) edge in one of these residues. By reflection every such wire label contributes
+at least two incidences to the union, so at most six choices of \(w\) are excluded. Also
+require \(u/w\not\equiv -g\pm1\pmod{2g}\), excluding at most two unsigned choices. With at
+least nine candidates a suitable \(w\) exists. It remains to exclude the forbidden
+simultaneous overlap of \S\ref{sec:8.2}. Indeed the order-four marks are in the same or
+adjacent columns for an internal overlap, and the two wire marks would have to be on the
+same interface. The latter implies that their reflected physical starts differ by a multiple
+of \(2g\), so that for a physical start \(z\) we have \(z+w=0\pmod g\). In particular \(z\)
+is odd. The forbidden overlap concerns only a single copy, so in that case the order-four
+marks are in this odd layer too. In that layer their opposite vertex residues have
+difference twice an odd number modulo \(2g\). They cannot agree, and if adjacent their
+incident sets share just one interface. This is allowed by \S\ref{sec:8.2}.
+
+We select \(S\) using the following exclusions from the \(h/2\) possible even residues.
+
+\begin{itemize}
+\item For every old unit serving a block and for the order-four direction if present,
+require that \emph{neither} of its possible charges interferes with any of its own path
+marks or with a marked wire of \(u\). There are at most \(4(B+1)\) exclusions. Each physical
+horizontal mark forbids at most one \(S\), since it has a specific sum and \(2S\) and
+\(2S+2u\) differ modulo four. Only one marked \(u\)-wire is on the relevant interface, as
+the starts of the two marks are of opposite parities. Its endpoint in the even layer can
+have either one of two partners at the given distance, each determining a sum.
+\item For all remaining labels exclude a simultaneous obstruction of both choices. If the
+two path marks block the two options, their sums agree, so the positive sum equals \(H/2\),
+forbidding at most one \(S\) globally. If a marked wire obstructs one option and a path mark
+the other, that mark meets the antipode of an endpoint of the wire. This gives at most eight
+path edges since two wires have four endpoints. Two wire marks cannot obstruct both choices
+on one interface. Hence at most nine more exclusions suffice.
+\item For the order-four block require the two additional charges, one for the order-four
+direction and one for \(w\), to have disjoint incident interfaces from the old marks and
+each other in their respective copies. Here incident interfaces refer to the block
+construction on \(C_h\). In the coordinates divided by \(w\) the order-four contact column
+and the wire interface are
+\[
+y=(S/w-g)/2,\qquad z=(S/w+u/w-1)/2\pmod g .
+\]
+The halves are read from even residues modulo \(4g\). Changing the sign of \(g\) in the step
+convention does not alter the column. The condition on \(u/w\) ensures that \(z\) is neither
+\(y\) nor \(y-1\), by subtraction of the displayed formulas. As \(S\) advances by two, each
+displayed position advances by a unit modulo \(g\). In the \(L\) copy old marks are
+stationary. In \(R\) they advance by twice that unit because of the reflection formula. Each
+equality of one of the three new incident interfaces with one of the at most six old
+incidences across the two layers therefore costs at most two choices. This costs at most 36.
+\end{itemize}
+
+The number excluded is at most \(4(B+1)+9+36\). At \(b=8\) we have \(B=11\), giving
+\(93<128=h/2\). Increasing \(b\) by one adds at most eight to this bound and doubles the
+number of choices. For a surviving \(S\), choose a permissible charge for each ordinary
+horizontal label of each block and each unused unit. In the order-four block choose either
+option per label, applying \S\ref{sec:8.2} independently in the two copies with the extra
+charges as marks. In every other block take the \emph{same} HD in both copies. Project the
+two path marks of each direction from their layer. Require those two edges and also the
+selected charge for each nonunit. The donor of the block only needs its two path marks,
+since the HD supplies all sums. Choose its charge after making the HD. Both options had
+passed the exclusions. This is exactly the allowance of \S\ref{sec:8.1}.
+
+Now perform the doubling. The donor retains every odd sum, and every even label retains
+every even sum except possibly \(2S,2S+2u\) by the two-copy sum formulas. None of the path
+marks has been used. Of the \(t(H)-1\) pairs lying in the central interval of \eqref{eq:6}
+at most two have been lost, leaving at least two. This proves the fresh step by
+\S\S\ref{sec:1.5} and \ref{sec:6.2}. Only one of the order-\(H\) units is nonnatural.
+
+\subsection{Splitting the work at 128 and 256}\label{sec:8.4}
+
+Write \(s=a_H,r=a_h\), where \(h=H/2\). We can assume that the sparse test has failed. In
+particular \(t(H)\ge 15\) at 128 and \(t(H)\ge29\) at 256. We can also assume \eqref{eq:7}
+fails.
+
+If \(s\ge2\), use a separate order-\(H\) unit to take care of order four by \S\ref{sec:6.6}
+if needed. Use up to \(s-2\) more such units to take entire blocks of \S\ref{sec:8.1}
+directly on \(H\). Count one block per at most \(q/8\) lengths of order \(q\), with \(8\le
+q\le h/2\). Thus at most \(2b-6\) blocks are present before this allocation, for \(h=2^b\).
+Each direct block preserves the marks on its labels and retains every sum of the correct
+parity. If some of these units are unnecessary leave them natural.
+
+One unit at \(H\) remains to do the doubling in \S\ref{sec:8.3}, with the remaining blocks
+assigned to the \(r\) units at \(h\). The only labels left below order \(h\) are in these
+blocks. The number of donors needed at \(h\) is at most \(8-s\) at 128, or \(10-s\) at 256.
+We need this argument only for \(r>0\). For the double obstructions in \S\ref{sec:8.3}
+exclude at most nine values of \(S\) first, \emph{before} selecting the block donors. Every
+order-\(h\) candidate is unsafe for at most four more values of \(S\), counting the
+possibility that even just one charge fails. Thus for some \(S\) there are at least
+\[
+r-\left\lfloor\frac{4r}{h/2-9}\right\rfloor
+\]
+safe candidates. All claims about the marks still use the full original path \(P\), so
+passing to a sublist can only reduce the incidences counted here. This gives the following
+two reductions.
+
+\begin{itemize}
+\item At 128 with \(2\le s\le7\), if \(2s+3r>25\) the number of safe candidates is at least
+\(8-s\). For \(s=2,3,4,5,6,7\) the least relevant values of \(r\) are respectively
+\(8,7,6,6,5,4\), and the bound is nondecreasing in \(r\).
+\item At 256 with \(2\le s\le9\), if \(s+r\ge10\) it is at least \(10-s\), since \(10-s\le8\) and \(h/2-9=55\).
+\end{itemize}
+
+There is one more dense case at 256. Suppose \(s=1,r\ge11\). Without order four the same
+count supplies the eight required donors. With order four choose \(w\) as in
+\S\ref{sec:8.3}. Leave out the nine double obstructions and at most eight further values for
+the two labels of its block. The 36 exclusions in the last bullet there can be reduced to
+32. Indeed a pair of consecutive indices \(y-1,y\) meets another pair \(j-1,j\) for just
+three differences. Against the two old horizontal marks the new pair and singleton give at
+most \(2(3+2)\) equations, against the two old wire marks at most \(2(2+1)\). Each equation
+costs at most two values. At least \(64-9-8-32=15\) remain. The other \(r-1\) candidates
+therefore supply at least \(r-1-\lfloor4(r-1)/15\rfloor\ge8\) safe donors. In all these
+arguments the doubling leaves at most two common sums unavailable as in \S\ref{sec:8.3}, so
+the reserve argument there applies.
+
+For use two levels later, in a split construction at \(H\) the \emph{sum} of the numbers of
+nonnatural units at \(H\) and of units assigned blocks at \(h\) is at most 8 at 128 and 10
+at 256. Indeed there is one doubling donor, at most one donor devoted to order four, and at
+most \(2b-6\) others. If an order with no exceptional units needs a class omitted for
+\S\ref{sec:9.1}, count one exception at that order. In the split construction the doubling
+already contributes one at \(H\). If no blocks were assigned at \(h\), the bound with this
+extra omission still holds because \eqref{eq:7} failed.
+
+\section{Using a single coset for an entire order}\label{sec:9}
+
+\subsection{Disjoint triples of odd lengths}\label{sec:9.1}
+
+In \(C_q\), \(q=2^c\ge8\), \emph{any proper subset} of the odd unsigned lengths admits one
+disjoint three-term progression of each length. To see this put \(k=q/4\). In the odd
+coordinates \(2y-1\bmod 2q\), choose an odd multiplier \(v\) making the omitted class the
+last class of \(v(-3)^i\bmod q\), \(0\le i<k\). At each retained index \(0\le i\le k-2\) use
+\[
+(-b_i,b_i,3b_i),\qquad b_i=v(-3)^i+iq\pmod{2q}.
+\]
+These progressions have the stated lengths in the original coordinates. The first two points
+use one lifted unsigned class. The third belongs to the next class downstairs, but lies in
+its \emph{other} lift since \(b_{i+1}\equiv -3b_i+q\bmod 2q\). Third points are distinct and
+there is no wrap from the omitted last index. This proves disjointness.
+
+If at most two edges of each natural circle have been removed, some common translate of the
+triples still works. Each edge forbids at most two translations, so at most \(4(k-1)<q\) are
+bad. With three removed edges per circle the mean number of spoiled triples is at most
+\(6(k-1)/q<3/2\), so we can lose at most one direction in addition to the initial omission.
+These statements require no randomness.
+
+\subsection{Which copies are available}\label{sec:9.2}
+
+We track the following choices in the induction through the occupied orders. At a ratio of
+two always use the original extension \S\S\ref{sec:6.2}--\ref{sec:6.3}, unless explicitly
+rebuilding a row to handle a \emph{later} gap. A fresh construction is used at its lower
+endpoint only. At a height \(Q=2^c\ge128\) use the blocks of \S\ref{sec:8.1} whenever the
+actual number of required donors is available. We use the whole two-layer block of
+\S\ref{sec:7.1} at order \(Q/2\). Even when some orders are absent and \eqref{eq:7} is
+stronger than needed, this convention uses at most \(2c-6\) units in blocks. In particular
+it covers test 4 of Theorem~\ref{thm:tests}, since for every \(q\ge8\) the capacity \(q/8\)
+is at least \(\max(1,\lfloor(q-1)/10\rfloor)\). At height 64 use \S\ref{sec:7} and at
+smaller heights the original finite lemma. These conventions do not reduce the list of
+admissible gaps.
+Two separate pieces of information will be used below. First, we count how many full-order
+directions did not remain natural at an earlier height. Second, for every other direction
+we bound the number of edges removed from each copy of its earlier cycle. An earlier cycle
+need not be natural for the second bound to apply.
+
+Suppose a step is required at \(H=2^a\), put \(h=H/2, Q=H/4, s=a_H, r=a_h\), and suppose
+\(Q\ge128\) is occupied. At \(Q\), except for at most \(e\) directions of exact order \(Q\),
+these directions were natural tours, where we may take
+\[
+e=1\quad (r>0),\qquad e=2(a-2)-6\quad (r=0).
+\]
+Indeed if \(r>0\) no rebuilding was needed at \(Q\). Otherwise one might have used the
+blocks giving \eqref{eq:7}, the construction of \eqref{eq:8} or the splitting in
+\S\ref{sec:8.4}. The packing steps of \S\S\ref{sec:10}--\ref{sec:11} use the ordinary lift
+with at most one nonnatural unit at their own order. We can always omit at least one class
+from the template of \S\ref{sec:9.1}, increasing the exceptional count to one if necessary.
+
+In the four cosets of \(C_Q\) at height \(H\), each old colour still has its original
+\(Q\)-tour in each coset except for at most two edge deletions there. This holds for either
+two doublings or one step of ratio four, because at most two interfaces incident with the
+copy can spend its edges. The identification in each copy is affine with unit linear part on
+\(C_Q\). At both kinds of step, an old colour has only one link per interface on the tree of
+copies. The assertion is about the edges in the original \(Q\)-tour, regardless of their own
+lengths.
+
+\subsection{A packing criterion}\label{sec:9.3}
+
+Use the one-vertex omission version of \S\ref{sec:6.5}. Omit one prescribed height \(f\) (if
+unnecessary choose any). Put the triples of the nonexceptional order-\(Q\) directions in a
+single coset \(A\) modulo four. Choose it to miss \(f\) and all the kept edges of these
+labels. Indeed for their lengths \(4d\), \(d\) odd, a kept edge starts at \(x\) with
+\(2x\equiv T-4\pmod8\), so only one coset is forbidden by all such edges together.
+Section~\ref{sec:9.1} supplies the triples. No use of these vertices outside \(A\) is
+needed.
+
+It suffices to have the following three inequalities. On each line the left side counts
+available starts before exclusions and the right side bounds the losses. Write
+\(\ell=t(Q/2)\).
+\begin{equation}\label{eq:9}
+\begin{aligned}
+ Q&>9s+5,\\
+ 2Q&>9(s+r-1)+7,\\
+ 3Q&>9(s+r+e+\ell-1)+17.
+\end{aligned}
+\end{equation}
+Choose triples outside \(A\) first for the donor at \(H\), and then for the donor at \(h\)
+if present. Even arbitrary spanning cycles have at least \(H-3Q=Q\) possible starts avoiding
+the entire coset. Next choose the remaining order-\(H\) triples. A natural odd step sees the
+four residue classes in cyclic order in one direction or the other, so still has \(Q\)
+starts. At most \(s\) earlier triples have been chosen outside the coset before the last of
+these choices. Each costs at most nine starts, the kept edge at most two and \(f\) at most
+three.
+
+The remaining order-\(h\) directions were natural at \(h\). Use the full parity class
+opposite \(A\). At most one edge there was removed by doubling. Counting the forbidden
+vertex and the kept edge costs at most seven starts altogether, as in the second line of
+\eqref{eq:9}.
+
+Finally for the \(\ell\) smaller and at most \(e\) exceptional directions, the three other
+copies supply \(3Q\) starts with at most twelve lost to the cuts, three to the forbidden
+vertex and two to the kept edge. This proves the criterion. Once such triples are found,
+\S\ref{sec:6.5} completes the step independently for each middle pair.
+
+If order \(Q\) is absent there is no need to reserve a coset. There are at most
+\(s+r+Q/4-1\) tours. The original sparse test suffices whenever \(9(s+r+Q/4-1)<H+4\).
+
+\subsection{All heights from 2048 on}\label{sec:9.4}
+
+If neither \eqref{eq:7} nor \eqref{eq:8} works and \(a\ge11\), we have
+\[
+s\le 2a-7,\qquad r\le 2a-8,\qquad s+r+e\le 4a-14.
+\]
+The last bound uses the two cases for \(e\) separately. Also \(\ell\le Q/4-1\). At \(a=11\)
+we have \(Q=512\), and the three budgets in \eqref{eq:9} are at most \(140,259,1421\),
+strictly below \(512,1024,1536\). The absent-order inequality also holds. For example the
+third inequality reduces to \(3Q/4>36a-127\), using \(\ell\le Q/4-1\). The left side doubles
+with each increment of \(a\), whereas the right side increases by 36. The other three
+margins persist in the same way. Thus \emph{every gap at height at least 2048 is
+admissible}. This is a local step with all the reserves needed for an arbitrary
+continuation.
+
+\subsection{A second coset at height 1024}\label{sec:9.5}
+
+Here \(Q=256\) and write \(R=Q/2=128\). Unless \eqref{eq:7} or \eqref{eq:8} applies,
+\(s\le13,r\le14\). If \(Q\) is missing the sparse bound works, and if \(R\) is missing apply
+\eqref{eq:9} with \(\ell\le31\). Suppose both are present. Use two reserved cosets \(A,B'\)
+of sizes \(Q,R\), respectively, with \(A\) chosen as in \S\ref{sec:9.3}. Of the two residue
+classes modulo eight in the \emph{other} class modulo four of the same parity as \(A\), let
+one be \(B'\). Call the remaining one \(D\). The four opposite-parity classes and \(D\) are
+unrestricted by the reservations.
+
+First take the donor at \(H\) and if present the donor at \(h\), avoiding \(A\), the
+forbidden vertex and their kept edges, as in \S\ref{sec:9.3}. Choose which of the two
+classes is \(B'\) \emph{after} these choices, to minimize its intersections with the at most
+six vertices just used. Thus at most three used vertices are in \(B'\). Take \(A\)'s triples
+as before.
+
+There are two possibilities for the row at \(Q\).
+
+\begin{itemize}
+\item In the ordinary doubling from \(R\), all but at most one order-\(R\) label were
+natural before that doubling. Each \(R\)-copy has lost at most three edges per colour over
+the three binary levels, also when the last two levels are a single step of ratio four. This
+follows by one loss at the doubling and at most two thereafter.
+\item If the row was rebuilt at \(Q\), we necessarily have \(r=0\). In the construction
+giving \eqref{eq:7} we use the single two-layer block of \S\ref{sec:7.1} for order \(R\),
+with at most ten nonnatural units at \(Q\) and one omission at \(R\) for the template. For
+the split construction of \S\ref{sec:8.4} the combined bound on nonnatural units at \(Q,R\),
+counting an omission at either order if needed, is ten. Every remaining order-\(R\) label
+starts natural and loses at most one edge per copy in the move to \(Q\), and at most two
+more on the move to \(H\).
+\end{itemize}
+
+In all cases take a proper subset of the odd classes at \(R\), leaving out the exceptional
+directions just counted, at most one in the ordinary case. In \(B'\) allow a further
+deletion of the kept edge of each such label, hence at most four deletions per direction.
+The translation argument of \S\ref{sec:9.1} gives fewer than two failures on average, so for
+some shift at most one fails. Discard this triple if necessary, and triples that meet the
+first two donor choices or the forbidden vertex. In the ordinary case this leaves at most
+\(1+1+3+1=6\) exceptional order-\(R\) labels. In the rebuilt case the combined count for
+\(Q,R\) is at most \(11+1+3+1=16\). The other triples in this coset are fixed.
+
+For the other order-\(H\) units, put the middle vertex in \(D\). The ends are in the
+opposite parity. Each earlier vertex forbids at most two of the 128 middle choices, and at
+most one if we distinguish the two endpoint classes modulo eight, which are different since
+the step is odd. Thus even \(3\cdot 13+3<128\) accounts for the two donors, all preceding
+choices outside the reserved cosets, the forbidden vertex and a kept edge. For other
+order-\(h\) units use the opposite parity as in \S\ref{sec:9.3}, with 512 starts.
+
+Treat exceptional order-\(Q\) labels next using only the two full \(Q\)-copies in the
+opposite parity. Even allowing the larger \(e=10\) this costs at most \(9(13+14+9)+8+5<512\)
+starts. Then take the remaining order-\(R\) labels and the at most 31 smaller labels. In the
+ordinary case there are at most \(13+14+1+6+31=65\) total choices outside the reserved
+families. The five \(R\)-copies give 640 starts for each of the remaining labels. The upper
+bound on lost starts is
+\[
+9\cdot64+5\cdot 6+5=611<640.
+\]
+The full tours at \(R\) may have arbitrary edge lengths in this calculation.
+
+For the rebuilt case use the combined bound of 16 on the two exceptional families. Take the
+exceptional order-\(R\) labels and all directions of orders below 16 first, using just the
+two full \(Q\)-copies. There are at most three such smaller directions. The cost is at most
+\(9(13+16+3-1)+8+5<512\). For each remaining length of order \(q\ge16\) with \(q<R\) count
+also the copy \(D\). In its original order block the label in that copy has its natural
+circles on the \(R/q\) cosets of size \(q\) except for at most two cuts per circle. In fact
+the copy \(D\) is a coset of the order-\(R\) subgroup within one \(Q\)-copy. After the block
+there may be one more cut at the doubling to \(Q\) in \S\ref{sec:8.4}, and at most two more
+in this \(Q\)-copy at the last step. Hence at least \(R-4R/q-6\) starts in \(D\) survive the
+cuts. The two full \(Q\)-copies still supply at least \(512-8\). The resulting minimum is
+594, whereas the other exclusions cost at most \(9(13+16+31-1)+5=536\). This proves the step
+at 1024.
+
+\subsection{Height 512}\label{sec:9.6}
+
+Here \(Q=128\), \(R=64\), and write \(F=32\). If \eqref{eq:7} and \eqref{eq:8} fail,
+\(s\le11\) and \(r\le10\). If \(Q\) is absent then \(t(H)\le21+31=52\) and the sparse test
+works. If \(R\) is absent and \(Q\) present, \(\ell\le15\), \(s+r+e\le22\), and \eqref{eq:9}
+works. Assume both present. We use the same conventions as \S\ref{sec:9.5} for rebuilding at
+\(Q\), if needed when \(r=0\). When using \eqref{eq:7} here an order-\(R\) block uses the
+two-layer construction in \S\ref{sec:7.1}. The split construction is counted separately
+below.
+
+Pick the parity opposite the prescribed forbidden height \(f\), denoting this parity class
+by \(V\). Choose within \(V\) a coset \(A\) modulo four, a coset \(B'\) modulo eight and two
+cosets \(C,D\) modulo sixteen, partitioning \(V\) in that order. For the orders \(Q,R,F\)
+respectively place the triples in \(A,B',C\), avoiding the kept edges automatically. Indeed
+if \(z=T/2\bmod 256\), the kept starts for the three orders are respectively
+\[
+z-2\bmod4,\quad z-4\bmod8,\quad z-8\bmod16.
+\]
+If \(z\) is in \(V\), choose \(A\) through \(z\), so neither of the other two forbidden
+residues is outside \(A\). Otherwise there is no restriction.
+
+Use \S\ref{sec:9.1} at these three orders. First exclude the split construction at \(Q\). At
+\(Q\) there are at most \(e\) exceptions as above, with \(e=1\) for \(r>0\), \(e=8\) for
+\(r=0\). At \(R\) we may have to omit one class as in \S\ref{sec:9.5}, and at most one
+further triple by translation since there are at most three cuts in the copy. If \(F\) is
+occupied, before the doubling from \(F\) to \(R\) all but at most one of its own labels were
+natural, as no rebuilding is needed at consecutive doublings. At \(F=32\) the seed of
+\S\ref{sec:6.1} indeed has all but at most one unit natural, by the single donor in
+\code{small\_words}. The chosen copy of \(F\) loses at most four edges per colour in total.
+The same bound holds if \(Q\) was rebuilt, because each order-\(F\) direction then starts in
+its own order block with at most two cuts per copy and incurs at most two more. Thus at
+\(F\) omit at most one class and at most one more by translation, since
+\(8(32/4-1)<2\cdot32\).
+
+If \(Q\) was rebuilt by \S\ref{sec:8.4} instead, then \(r=0\). The initial omissions at
+\(Q,R\) together cost at most eight. At \(R\) the same three-cut bound costs at most one
+additional triple. For \(F\) we may have two cuts in a smaller order block, one at the
+doubling to \(Q\) and two more on proceeding to \(H\). With five cuts per circle the mean
+number lost on seven triples is at most \(70/32<3\). Thus at most three exceptions,
+including the omitted class, suffice at \(F\). The combined total at the three orders is at
+most \(8+1+3=12\), the same bound as \(8+2+2\) above.
+
+The donor at \(H\) has at least 128 triples with at most one vertex in \(V\). Indeed the
+total number of occurrences of vertices in \(V\) over its 512 triples is 768. Avoid the
+forbidden vertex and the kept edge, then discard the at most one template triple hit by the
+donor. This adds at most one exception. For all the other \(s-1\) units at \(H\), take a
+free middle in \(A\), placing their ends outside \(V\). There were at least
+\(128-3\cdot31=35\) available middle positions before choosing the donor. Each used vertex
+rules out at most one position for the next unit, because the two possible endpoint residues
+are different modulo four. The counts \(3\cdot10+1+2<35\) include the forbidden vertex and
+the kept edge.
+
+When \(r>0\), the entire parity class outside \(V\) supplies a copy of every \(h\)-tour,
+with at most one cut. Place the \(r\) directions of order \(h\) and all exceptions at the
+three reserved orders here, one triple per colour. Counting the earlier units at \(H\), this
+uses at most \(s+r+1+2+2+1\) triples outside the fixed templates. Each order-\(H\) unit used
+only two vertices outside \(V\) if natural, saving three forbidden starts in the bound of
+nine. The cost before the last of the present choices is at most
+\[
+9(11+10+6-1)-3\cdot10+2+5=211<256.
+\]
+The worst bound uses the largest \(s\) since the saving grows more slowly than the cost. At
+most seven directions of order below \(F\) remain. With \(F\) absent there are no templates
+in \(C\), and \(C\cup D\) is a full copy of the \(R\)-tour with at most three cuts. With
+\(F\) present, \(D\) alone supplies an additional copy of the \(F\)-tour with at most four
+cuts. In either case the cost bound using at least 288 starts is
+\[
+9(11+10+6+7-1)-3\cdot10+2+8+5=282<288.
+\]
+When \(r=0\), each remaining label has its two full \(Q\)-copies outside \(V\) with at most
+four deleted edges in total. With at most twelve exceptions before taking the donor, even
+placing all remaining triples there costs at most
+\[
+9(11+8+2+2+1+7-1)-3\cdot10+8+5=253<256.
+\]
+This finishes the step at 512, again with arbitrary continuation.
+
+\section{Packing at height 128}\label{sec:10}
+
+Take \(s=a_{128},r=a_{64}\). By \S\S\ref{sec:6}, \ref{sec:8.1} and \ref{sec:8.4} we need consider only
+\begin{equation}\label{eq:10}
+t(128)\ge15,\qquad 1\le s\le7,\qquad
+            s=1\ \text{or}\ 2s+3r\le25.
+\end{equation}
+We will give the packings of \S\ref{sec:6.5}. Write \(L\) for the even vertices \(2x\) and
+\(R\) for the odd vertices \(2y+1\) of \(C_{128}\). We use these physical coordinates
+throughout this section. When a reflected copy at \(R\) is taken, its old height coordinate
+is an affine function of \(y\) with slope \(-1\).
+
+It is useful to distinguish \emph{three different choices of edge}. An edge spent in
+constructing the 128-vertex row is already gone. An edge to be kept for \S\ref{sec:6.3} out
+of that row must be protected in the central pair of middle interfaces. An edge merely to be
+spent at the two outer interfaces of that next step can occur in a middle triple, by the
+pairing argument of \S\ref{sec:6.4}.
+
+\subsection{Two small finite facts}\label{sec:10.1}
+
+Put
+\[
+E=\{38,11,26,32,9,33,36,25,47,56\}\subset C_{64}.
+\]
+For any six distinct odd lengths modulo sign on 128, there are disjoint triples in their
+natural cycles with middle vertices \(2x\), \(x\in E\), avoiding \emph{any two prescribed
+odd vertices}. This is true for any translate of \(E\), by translating the whole problem by
+an even amount. Smaller lists follow by padding.
+
+Here and in the next two subsections the finite facts are parts of the proof. We give the
+exhaustive ranges, the witness conditions and the reduction of universal quantifiers used in
+the companion.
+
+\begin{enumerate}
+\item In \code{check\_centres}, for each of the \(\binom{32}6=906{,}192\) sets, the
+candidates for length \(2i+1\) are exactly a bit at \(x\in E\) and the two bits at
+\(x+i,x-i-1\bmod64\) in a separate mask. Recurse through the six lengths allowing only
+disjoint masks and avoiding a supplied set in the odd mask. The function returns the odd
+mask including the supplied set. First seek three solutions with pairwise disjoint odd
+supports. If successful, two holes cannot hit them all. Otherwise take every point of the
+first solution as a possible first hole, find a solution avoiding it, and try to find
+another avoiding this whole union. If that fails, test each point of the second solution as
+the other hole. Every blocking pair would have to appear in these tests.
+\item The second fact concerns a crowded copy of \(C_{64}\). Preoccupy two points at odd
+distance. Prescribe at most two antipodal pairs. All fifteen odd lengths except 1 have
+disjoint natural triples off the two preoccupied points, missing at least one vertex of each
+specified pair \emph{even when counting both preoccupied points as covered}. One arbitrary
+edge may also be forbidden in a single one of these fifteen lengths. For
+\code{crowded\_layer}, translate to preoccupied points \(0,j\), where \(j\) runs over the 32
+odd residues. Take all \(32\cdot33/2\) unordered pairs with repetition of antipodal classes,
+giving 16,896 tests. For each test accumulate successful packings. For each length intersect
+its used-edge masks over these packings. The test ends successfully only when all fifteen
+intersections are empty. Thus any one specified edge can be avoided. A triple starting at
+\(x\) of step \(d\) contributes vertex bits at \(x,x+d,x+2d\) and edge bits at \(x,x+d\).
+The search tries cyclic shifts of the order of lengths and of their possible starts. At
+every insertion it checks disjointness and the two antipodal conditions on the occupied mask
+including the two initial points. If there is only one preoccupied point, add an arbitrary
+second at odd distance.
+\end{enumerate}
+
+\subsection{A finite packing in the even layer}\label{sec:10.2}
+
+Let \(D\) be a subset of \(2,4,\ldots,30\), in increasing order. Write \(g=\min_{d\in
+D}\gcd(64,d)\). Use the particular seed of \S\S\ref{sec:6.1} and \ref{sec:7.2} for \(D/g\)
+on \(64/g\), with its two index values \(j,k\) in the order returned by \code{seed\_check}.
+The deterministic seed is the first successful multiplier and word choice specified there.
+The two following claims use the same seed. For the choices made by \code{own\_edge},
+represent endpoints by their least nonnegative residues, sort each pair in increasing order
+and use the lexicographically least eligible pair. This makes the choice independent of the
+iteration order of a set. All the HDs used as input to the tests are reconstructed and
+checked.
+
+\lead{One intervening doubling} If \(|D|\ge3\), build the 64-row on \(D\cup\{1\}\) by
+\S\ref{sec:6.2}. For any \(0\le i<g/2\) mark in each even colour the particular edge of its
+length of sum \(2i+gj\) selected by \code{own\_edge}. These edges form a matching. Choose
+any one of the first three marked edges. Its two endpoints are reserved. There are three
+possible triples of colour 1, with pairwise disjoint edge sets, such that for \emph{each} of
+these choices and each specified antipodal pair in \(C_{64}\), one can simultaneously
+
+\begin{itemize}
+\item reserve the chosen two endpoints and the triple of colour 1,
+\item leave a translate of \(E\) unused,
+\item take disjoint triples in all the even colours, avoiding their marked edges, and
+\item miss at least one vertex of the antipodal pair in the union of all these sets,
+including the translate and reservations.
+\end{itemize}
+
+\lead{No intervening doubling} If \(|D|\ge8\), lift the same seed directly to 128 with
+\(2g\) columns, unit 1 and even lengths \(2D\). Mark one edge of sum \(2i+2gk\) of its own
+length in each even colour, for any \(0\le i<g\). There are two triples in colour 1 with
+disjoint edge sets and with at most one vertex each in \(R\). For either choice, reserve its
+vertices in \(L\). In \(L\) one can simultaneously leave a translate of \(E\) unused and
+pack all the even colours off their marks and these reservations, again missing at least one
+of any prescribed antipodal pair in \(L\), counting the translate and the reservations. In
+this statement \(L\) has been identified with \(C_{64}\) by division by two.
+
+For completeness, \code{layers128} takes the nonempty 15-bit masks of the indicated
+cardinalities. For the first claim \code{cap\_test} checks 32,748 choices of mask and \(i\),
+each with the three edges separately. Enumerate triples in the word for 1, accepting three
+with mutually disjoint edge sets, each disjoint from the reserved endpoints and forming no
+antipodes together with them. In the second claim \code{skip\_test} checks 32,768 choices of
+mask and \(i\), keeping two edge-disjoint triples of 1 whose even portions have size at
+least two and contain no antipodes. For either test the lists for the remaining labels are
+the consecutive triples in their cyclic words off the marked edges, restricted in the second
+test to even vertices.
+
+Here is the common acceptance test \code{fill\_layer}. Form the allowed initial masks from
+the reserved vertices and disjoint translates of \(E\). One may discard any such mask that
+completes an antipodal pair through the reserved vertices. Start with all 32 obligations.
+Append one vertex-disjoint triple from each list, trying cyclic variations of list order,
+translating the initial set and varying the first candidate in each list. For a successful
+final mask \(U\), intersect the outstanding obligations with the low 32 bits of
+\(U\mathbin{\&}\lfloor U/2^{32}\rfloor\), where the operation is bitwise intersection. For
+each outstanding index after the first 140 trials, forbid one point of that pair, trying
+both choices and all permitted initial masks. Recurse on a shortest remaining list after
+removing the intersecting triples from every list. Accept an index only when the recursion
+fills all lists. A witness needs the indicated triples and disjointness only. No inference
+uses the success rate of the search.
+
+\subsection{Applying the tests when order 64 occurs}\label{sec:10.3}
+
+Normalize one unit at 64 to 1, lifting the change of coordinates to larger orders. The even
+lengths there form \(D\). All other 64-units are natural. When \(D\ne\varnothing\), build
+the 64-row of \S\ref{sec:10.2}, choosing the sign of the 128-donor \(u\), and hence \(i\),
+by \S\ref{sec:6.2}. Write \(S,T\) for the two even sums at 64. For empty \(D\) take
+arbitrary distinct even sums. Double by \S\ref{sec:6.3}. In the 128-row every length \(2d\)
+with \(d\in D\) has its kept edge in \(R\) and every length \(2d\) for odd \(d\) has its
+kept edge in \(L\). Indeed the new kept sum is \(2(2S+u-T)\). The first set of triples will
+be in \(L\), the extra 64-unit triples in \(R\). Only colour 1 at height 64 needs special
+care.
+
+Suppose \(|D|\ge3\). Use the marked even edges of \S\ref{sec:10.2} as the charges for the
+doubling. In \(L\) they become caps of the 128-donor. At one of the six endpoints of the
+first three caps continue along the other wire, from \(2x\) to \(2x-u\). This gives a triple
+with two vertices in \(L\) and one in \(R\). The choice can be made before the natural extra
+64-units are charged.
+
+Indeed the charge in colour 1 of the 64-row rules out at most two endpoints for that wire.
+The required future kept sum of the 128-donor rules out at most two more, since only two
+wires have this sum. For the chosen endpoint at most one further 64-unit can obstruct it. At
+the odd-label interface the endpoint \(x\) determines its partner by the sum \(S+u\). If
+that unit is present, fix the other antipodal charge for it. All other extra unit charges
+are free. This protects the triple, and the kept sum remains available by \S\ref{sec:6.3}.
+
+In the copy of colour 1 at \(L\) there is the removed charge and one kept edge to avoid. At
+least one of the three edge-disjoint choices in \S\ref{sec:10.2} avoids both. Apply that
+test with the selected cap and this choice. It protects all old even colours in \(L\),
+leaves the ten centres, and handles any requested antipodes there.
+
+For \(s\ge2\), the case \(|D|<3\) is excluded by \eqref{eq:10} since then
+\(t(128)=s+r+|D|<15\). Use \S\ref{sec:10.1} to place the \(s-1\le6\) extra 128-units. In
+\(R\) forbid the donor point and, if required, one point of the requested pair different
+from the donor point. Each extra 128-unit is natural, so its kept edge can be selected off
+its triple as in \S\ref{sec:7.2}. Fix all remaining charges for the doubling arbitrarily.
+The \(r-1\) extra 64-units now take triples in \(R\). Before the last such choice the
+excluded starts number at most
+\[
+3\bigl(2s+1+3(r-2)\bigr)+2 <64.
+\]
+This even allows two points for the donor, one forbidden height and two starts lost to the
+cut in the circle. The strict bound follows from \eqref{eq:10}. When \(r=1\) there is no
+such choice.
+
+For \(s=1\) there are no extra 128-units. If \(|D|<3\), use a triple of two original wires
+centred in \(L\) in place of the cap triple. Among 64 centres, at most four are obstructed
+by the even charges, two by the 64-donor charge and at most four more by the two wires of
+the future kept sum. Again at most one extra unit charge needs to be fixed. The two end
+positions in \(R\) differ by the odd unit \(u\) in its 64-coordinates. The at most three old
+colours in \(L\) can now be packed greedily, avoiding this centre, one point of the
+requested pair different from it, and each colour's cut and kept edges. The cost is at most
+\(18+6+4<64\).
+
+In either case with \(s=1\), apply \code{crowded\_layer} in \(R\). The odd lengths of the
+extra 64-units exclude 1, and reflection does not change their unsigned classes. Count the
+one or two donor points as occupied. There are at most two requested antipodal pairs in
+total, one per new donor sum. Choose a single packing that meets both antipodal requirements
+and avoids the one possible fixed cut in the reflected copy. It is used for all the middle
+pairs. This simultaneous choice ensures that the charges completing the row will be the same
+at every pair. Drop any unneeded triples. Each remaining charge can now be chosen off its
+own triple, since the two possible edges are antipodal. The other charge decisions made
+above are unchanged. This establishes the required uniformity of the row before the
+different pairs are handled.
+
+\subsection{When order 64 is absent}\label{sec:10.4}
+
+Now \(|D|=t(128)-s\ge8\), with the lower lengths written as \(2D\) at 128 after normalizing
+the 128-donor to 1. The occupied order below 128 is \(64/g\). Use the second construction in
+\S\ref{sec:10.2}, with the index \(i\) selected for the next incoming unit. Keep the
+prescribed edge in each old colour and any one of the required sum in the 128-donor. One of
+the two candidate donor triples avoids it. The even-layer test works with this choice. Use
+the ten centres for the remaining 128-units by \S\ref{sec:10.1}, forbidding the possible
+single donor point in \(R\) and one of any requested antipodes there different from that
+point. As before the natural colours can keep an edge after the choice of triples. This
+proves the height-128 step in all cases.
+
+\section{Packing at height 256}\label{sec:11}
+
+Let \(s=a_{256},r=a_{128}\), and let \(Q=64\). We can assume \(t(256)\ge29\) by
+\S\ref{sec:6.5}. By \eqref{eq:7} and \S\ref{sec:8.4} we need consider only the following
+ranges.
+\begin{equation}\label{eq:11}
+\begin{array}{c|c}
+r=0 &s\le8\\
+r>0,\ s=1 & r\le10\\
+r>0,\ s\ge2 & s+r\le9 .
+\end{array}
+\end{equation}
+In the first line, the missing order 128 saves one of the ten donors in \eqref{eq:7}. In all
+cases \(Q\) must be occupied, since the number of lower directions is at most 15. We shall
+avoid any one prescribed vertex \(f\), as allowed by \S\ref{sec:6.5}.
+
+A preliminary count will be useful. Partition the 256 vertices into the two parity classes
+\(V,U\). In any tour at least 64 of the 256 triples contain at most one vertex of \(V\),
+since the total number of appearances in \(V\) is 384. Thus we can choose a triple of the
+256-donor with at most one vertex in \(V\), missing \(f\) and avoiding its kept edge. If a
+disjoint family in \(V\) has already been selected, this costs at most one member of the
+family, whose label can be served later in \(U\).
+
+For the other \(s-1\) order-256 labels use free centres in \(V\) and endpoints in \(U\)
+along the natural cycles. With \(b\) retained triples entirely in \(V\) besides the donor,
+there are at least \(128-3b-2\) centres after excluding any donor point there and \(f\). The
+donor and \(f\) in \(U\) exclude at most eight more choices, since each point is an endpoint
+for at most two centres. Each prior natural triple excludes at most five choices, one centre
+and two possible centres per endpoint. Thus it suffices for \(s\ge2\) to have
+\begin{equation}\label{eq:12}
+128-3b-2>5(s-2)+8.
+\end{equation}
+As in \S\ref{sec:7.2} the natural colours select their kept edges after the central packing.
+All the order-256 triples together use at most \(2s+1\) vertices in \(U\), at a cost of at
+most \(6s+3\) starts there for a subsequent tour.
+
+\subsection{Order 128 present}\label{sec:11.1}
+
+Construct the row at 64 with one normalized donor, taking the other units natural. No
+rebuilding is needed at 64 or 128, since both succeeding ratios are two. In the nomenclature
+of \S\ref{sec:6.3} take \(V\) to be the copy \(L\) of the 128-row in the last doubling.
+Inside the 128-row let \(L_0,R_0\) denote its two copies of the 64-row. All kept edges at
+256 of labels from 64 or below are in \(U\), since at 128 their lengths were even.
+
+In \(V\) place the even labels of the 64-row in the \(R_0\) copy, and the natural odd labels
+of that row in the \(L_0\) copy. This choice avoids the \emph{second} cut in each colour.
+Indeed, at the first doubling the new sum to spend is twice the old sum \(T\) to keep. It is
+supplied by \(L_0\) for an even label and by \(R_0\) for an odd one. Use exactly those edges
+for the second doubling.
+
+In \(R_0\) the even labels therefore need only avoid their charges in the first doubling.
+This is a weaker demand than the first test of \S\ref{sec:10.2}. Use its same charges and
+discard the reservations, extra triple and centre constraint. If there are fewer than three
+labels, greedy choice on 64 vertices suffices. In \(L_0\) at most fifteen natural directions
+remain after omitting the 64-donor, and each circle has lost only one edge. Apply
+\S\ref{sec:9.1}. The two families have at most 30 members together. Their constructions do
+not constrain the later choice of the middle-interface pair.
+
+Discard any triple using \(f\), and at most one touched by the 256-donor as above. For
+\(s\ge2\) discard one further triple if needed to leave at most 29 members, so that
+\eqref{eq:12} holds even for \(s=8\), since \(39>38\). For \(s=1\) no extra discard is
+needed.
+
+All remaining labels can be placed in \(U\). Each has its full 128-tour there with one cut,
+so the cost of the cut, one kept edge and \(f\) is at most seven starts. There are at most
+\(r+4\) such labels, counting the 64-donor and three possible discards, or at most \(r+3\)
+if \(s=1\). Before the last choice the budget is at most
+\[
+6s+3+9\bigl(r+3-\mathbf 1_{s=1}\bigr)+7<128
+\]
+by \eqref{eq:11}. This proves the step when order 128 is present.
+
+\subsection{Order 128 absent}\label{sec:11.2}
+
+In this case there are at least \(29-8-15=6\) units at 64. Rebuild there using
+\S\ref{sec:7.1}, with at most four nonnatural units, and lift through four columns by
+\S\ref{sec:6.2}. Work in the normalization with 256-donor 1. Take \(V\) to be the parity
+class opposite \(f\). Its two columns have separate uses. The kept edge of length \(4d\)
+starts at \(x\) with
+\[
+x\equiv T/2-2d\pmod4,
+\]
+where \(T\) denotes the kept even sum at 256. The step \(4d\) has both endpoints in this
+column. Thus the forbidden columns for odd and even \(d\) differ by two. Assign the odd and
+even labels to distinct columns of \(V\), avoiding both forbidden columns for their
+respective families. This is possible whether or not the two forbidden columns belong to
+\(V\).
+
+For the odd labels set aside at most four, including all nonnatural ones, leaving at most
+twelve. Use \S\ref{sec:9.1} in their column with at most two cuts per length. We next show
+that all but at most three of the even labels can be placed together in their own column.
+
+In the coordinates of this 64-copy, the following starts, in order of steps
+\(2,4,\ldots,30\), give fifteen disjoint triples \((x,x+d,x+2d)\) modulo 64.
+\[
+3,45,21,1,50,39,15,30,0,8,32,11,52,55,38 .
+\]
+The 45 residues are distinct by direct substitution. Use a common translate, dropping absent
+labels. In its order block in \S\ref{sec:7.1} a label of order \(q\) has lost at most
+\(2(64/q-1)\) original edges over its \(64/q\) circles, one on either side of each open
+interface. The subsequent lift costs at most two further edges in the chosen column. Each
+lost edge rules out at most two translates for its triple. The sum of these bounds over
+every possible even label is
+\[
+\sum_{q=4,8,16,32}\frac q4\,2\left(2\left(\frac{64}{q}-1\right)+2\right)=256 .
+\]
+The actual sum of spoiled occurrences over the 64 translations is \emph{strictly smaller}.
+If a label is absent this is immediate. For a full list, consider the order-four label. In
+every interior column of its block two neighbouring edges of its four-cycle were removed, by
+\S\ref{sec:6.6}. They are consecutive in one of the translated triples, even after
+multiplying back by the block unit. Thus their sets of forbidden shifts overlap. This saves
+at least one count per interior column, since the corresponding lost edge pairs are disjoint
+as sets of edges. In particular, even with all the labels present, the count is at most
+\(256-(16-2)=242\). The mean is strictly below four, so some translate loses at most three
+labels. This use of the order-four construction is why the strict inequality in the
+averaging argument is available.
+
+We now have at most \(12+15=27\) triples in \(V\) and at most seven labels set aside. Take
+the 256-donor as above, discarding at most one further triple. Equation \eqref{eq:12} holds
+since \(45>38\). Finally use \(U\) for the at most eight outstanding labels. The two columns
+of \(U\) contain their entire 64-tours except for at most three cuts together, since one is
+an end column and the other is interior. Even counting all possible exclusions the cost is
+at most
+\[
+9\cdot7+6\cdot8+3+6+5=125<128.
+\]
+Here the last two terms pay for cuts and for \(f\) and the kept edge respectively. This finishes the proof at 256.
+
+\section{Completion of the proof and scope of verification}\label{sec:12}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:A}]
+The odd case is Proposition~\ref{prop:strip}. Suppose \(p=2\).
+List the occupied orders in increasing order. In a cyclic 2-group the involution cannot
+occur at positive even valency. Connectivity forces the largest occupied order to equal the
+group order. Start as in \S\ref{sec:6.7}. At every ratio of two use the ordinary doubling or
+the small start. At a larger ratio take the following steps.
+
+\begin{itemize}
+\item For the lower endpoint at most 64 use \S\S\ref{sec:6}--\ref{sec:7}. When the 64-row is
+going to a gap and has at least four units, use the blocks of \S\ref{sec:7.1} whenever
+needed as in \S\ref{sec:11.2}.
+\item At a lower endpoint at least 128 use the sparse test of \S\ref{sec:6.5} when possible.
+For a fresh construction use the blocks giving \eqref{eq:7} first, then \S\ref{sec:8.3} or
+\S\ref{sec:8.4} when applicable. Otherwise apply \S\S\ref{sec:9}--\ref{sec:11} at the
+indicated height. The rebuilding counts of \S\ref{sec:9.2} and the combined count of
+\S\ref{sec:8.4} include all these choices. In particular an ordinary doubling never requires
+rebuilding its lower endpoint.
+\item Each fresh construction gives the path and the two index values of \S\ref{sec:6.2}.
+Each packing construction uses the already available reserves and gives the next ones by
+\S\S\ref{sec:6.3}--\ref{sec:6.5}. Changes of unit or sign transport the row and all its
+chosen edges together. When the induction reaches the largest order there is no further
+reserve condition.
+\end{itemize}
+
+For clarity, the following table records the coverage of the lower endpoints \(H\) of all
+possible gaps. The general reductions in \S\S\ref{sec:6} and~\ref{sec:8} are applied before
+the indicated packing arguments.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\(H\) & Construction or remaining case\\
+\midrule
+\(4,8,16,32\)& Initial rows and the first extension (\srefs{6.1}{6.2})\\
+\(64\)& Proposition~\ref{prop:64}\\
+\(128\)& \sref{8.4} and \sref{10}\\
+\(256\)& \sref{8.4} and \sref{11}\\
+\(512,1024\)& \srefs{9.5}{9.6}\\
+\(2^a,\ a\ge11\)& \srefs{9.3}{9.4}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus every step either supplies the reserves needed by its successor or finishes the
+decomposition at the group order. This covers every exponent and proves the theorem.
+\end{proof}
+
+\clearpage
+\subsection*{What is checked by computation}
+\phantomsection\addcontentsline{toc}{subsection}{What is checked by computation}
+The finite parts of the proof use the following verifications. The
+corresponding procedures in \code{verify.py} reconstruct witnesses,
+check coverage of a parameter range or certify the closure of a
+finite set of states under the required transitions.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{0.39\linewidth} >{\raggedright\arraybackslash}p{0.43\linewidth}@{}}
+\toprule
+Section & Assertion & Principal procedures\\
+\midrule
+\sref{1.3} & Short strips, representatives of the long periods and transition tables
+  & \code{short\_checks}, \code{long\_checks}, \code{tiles}\\[3pt]
+\srefs{2.1}{2.2} & Closing squares, folded contacts and assignments at nine
+  & \code{end\_general}, \code{check\_rules}, \code{contact\_nine}\\[3pt]
+\srefs{4.3}{5} & Branch pairings, rail induction and small prisms
+  & \code{local\_tests}, \code{robust}, \code{rails}, \code{small\_checks}\\[3pt]
+\srefs{6.1}{6.6} & Initial rows through 32 and four-height prescriptions
+  & \code{seed\_check}, \code{four\_special}\\[3pt]
+\sref{7} & Reflected demands, odd triples up to scaling and packings at 64
+  & \code{group64}, \code{oddreps}, \code{prove64}\\[3pt]
+\srefs{10.1}{10.2} & Six centres, the crowded layer and the two even-layer tests
+  & \code{check\_centres}, \code{crowded\_layer}, \code{layers128}\\[3pt]
+\sref{11.2} & Fifteen disjoint progressions in \(C_{64}\)
+  & \code{middle\_arithmetic}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The reductions to these finite assertions, the arguments for unbounded
+periods and heights, the lifting identities and the averaging estimates
+are proved in the text. In particular the checks for the rails apply
+to every length by the induction in \sref{4.3}. A search for a packing
+need only exhibit one valid choice for each demand. No bound used in
+the proof is inferred from a search that failed to find a witness.
+
+The additional checks have a different role. For example, the
+obstruction calculation in \sref{8.1} is tested for \(q=8,16,32\),
+including coincident projected starts. The 60 block reconstructions
+use \(q=8,16,32,64,128\). The four-height tests of alternating
+parities reconstruct tours for even periods through ten. Neither the
+unbounded four-height prescription nor the allocation across two
+orders is deduced from these samples.
+
+The program also reconstructs individual examples. In one of them
+the order-\(128\) directions and 24 shorter-order directions are
+carried through two doublings before a step from 512 to 2048. The
+program traverses the 59 cycles and checks all \(120{,}832\) edges
+and the new reserves. Such tests illustrate the formulas and play
+no role in the induction. The computation is neither an enumeration
+of the large graphs nor a formal verification in a proof assistant.
+
+\bigskip
+\noindent\textbf{AI assistance disclosure.}\enspace The authors used Antigravity to assist with proof exploration, verification scripting, and manuscript preparation; the authors take full responsibility for all mathematical claims and errors.
+
+\clearpage
+\begin{thebibliography}{99}
+\setlength{\itemsep}{5pt}
+\markright{References}
+\phantomsection\addcontentsline{toc}{section}{References}
+
+\bibitem{Alspach}
+B.~Alspach, Research Problem~59, in Research problems,
+\doi{10.1016/0012-365X(84)90041-4}{\emph{Discrete Math.} \textbf{50} (1984), 115}.
+
+\bibitem{ABK}
+B.~Alspach, D.~Bryant and D.~L.~Kreher,
+Vertex-transitive graphs of prime-squared order are Hamilton-decomposable,
+\doi{10.1002/jcd.21381}{\emph{J. Combin. Des.} \textbf{22} (2014), no.~1, 12--25}.
+
+\bibitem{ACK}
+B.~Alspach, C.~Caliskan and D.~L.~Kreher,
+Orthogonal projection and liftings of Hamilton-decomposable Cayley graphs on abelian groups,
+\doi{10.1016/j.disc.2013.03.005}{\emph{Discrete Math.} \textbf{313} (2013), no.~13, 1475--1489}.
+
+\bibitem{BFM}
+J.-C.~Bermond, O.~Favaron and M.~Mah\'eo,
+Hamiltonian decomposition of Cayley graphs of degree~4,
+\doi{10.1016/0095-8956(89)90040-3}{\emph{J. Combin. Theory Ser.~B} \textbf{46} (1989), no.~2, 142--153}.
+
+\bibitem{BD}
+D.~Bryant and M.~Dean, Vertex-transitive graphs that have no Hamilton decomposition,
+\doi{10.1016/j.jctb.2015.05.007}{\emph{J. Combin. Theory Ser.~B} \textbf{114} (2015), 237--246}.
+
+\bibitem{Dean06}
+M.~Dean, On Hamilton cycle decomposition of 6-regular circulant graphs,
+\doi{10.1007/s00373-006-0657-0}{\emph{Graphs Combin.} \textbf{22} (2006), no.~3, 331--340}.
+
+\bibitem{Dean07}
+M.~Dean, Hamilton cycle decomposition of 6-regular circulants of odd order,
+\doi{10.1002/jcd.20118}{\emph{J. Combin. Des.} \textbf{15} (2007), no.~2, 91--97}.
+
+\bibitem{FLL}
+C.~Fan, D.~R.~Lick and J.~Liu,
+Pseudo-cartesian product and Hamiltonian decompositions of Cayley graphs on abelian groups,
+\doi{10.1016/0012-365X(95)00035-U}{\emph{Discrete Math.} \textbf{158} (1996), nos.~1--3, 49--62}.
+
+\bibitem{L94}
+J.~Liu, Hamiltonian decompositions of Cayley graphs on Abelian groups,
+\doi{10.1016/0012-365X(94)90381-6}{\emph{Discrete Math.} \textbf{131} (1994), nos.~1--3, 163--171}.
+
+\bibitem{L96}
+J.~Liu, Hamiltonian decompositions of Cayley graphs on Abelian groups of odd order,
+\doi{10.1006/jctb.1996.0007}{\emph{J. Combin. Theory Ser.~B} \textbf{66} (1996), no.~1, 75--86}.
+
+\bibitem{L03}
+J.~Liu, Hamiltonian decompositions of Cayley graphs on abelian groups of even order,
+\doi{10.1016/S0095-8956(03)00033-9}{\emph{J. Combin. Theory Ser.~B} \textbf{88} (2003), no.~2, 305--321}.
+
+\bibitem{PW8}
+Q.~Peng and P.~Wu,
+\href{https://github.com/zxcipo753/alspach-conjecture-eight-regular-abelian-cayley-graphs}{Hamilton decompositions of eight-regular abelian Cayley graphs},
+preprint (2026).
+
+\bibitem{PW6}
+Q.~Peng and P.~Wu,
+\href{https://github.com/zxcipo753/alspach-six-regular-abelian-cayley}{Hamilton decompositions of six-regular abelian Cayley graphs},
+preprint (2026).
+
+\bibitem{WLK}
+E.~E.~Westlund, J.~Liu and D.~L.~Kreher,
+6-regular Cayley graphs on abelian groups of odd order are Hamiltonian decomposable,
+\doi{10.1016/j.disc.2009.03.043}{\emph{Discrete Math.} \textbf{309} (2009), no.~16, 5106--5110}.
+
+\bibitem{WP}
+P.~Wu and Q.~Peng,
+\href{https://github.com/zxcipo753/abelian-cayley-hamilton-decomposition-all-even-degrees}{Hamilton decompositions of abelian Cayley graphs in all even valencies},
+preprint (2026).
+
+\bibitem{WP10}
+P.~Wu and Q.~Peng,
+\href{https://github.com/zxcipo753/alspach-ten-regular-abelian-cayley}{Hamilton decompositions of all ten-regular abelian Cayley graphs},
+preprint (2026).
+\end{thebibliography}
+\end{document}

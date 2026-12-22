@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "resource_type": {"id": "publication-preprint"},
+    "title": "Hamilton decompositions on cyclic groups of prime-power order and on odd prisms",
+    "publication_date": "2026-12-22",
+    "creators": [
+      {
+        "person_or_org": {
+          "type": "personal",
+          "given_name": "Peiwei",
+          "family_name": "Wu",
+          "identifiers": [
+            {"scheme": "orcid", "identifier": "0009-0008-3096-1669"}
+          ]
+        },
+        "affiliations": []
+      },
+      {
+        "person_or_org": {
+          "type": "personal",
+          "given_name": "Qian",
+          "family_name": "Peng",
+          "identifiers": [
+            {"scheme": "orcid", "identifier": "0009-0009-2486-2485"}
+          ]
+        },
+        "affiliations": []
+      }
+    ],
+    "publisher": "Zenodo",
+    "version": "1.0.0",
+    "description": "<p>We prove two cases of Alspach's conjecture on Hamilton decompositions of abelian Cayley graphs. Every connected simple circulant of prime-power order and positive even valency decomposes into Hamilton cycles, including at every power of two. For every odd prime p and positive integer a, the prism over any connected simple odd-valent Cayley graph on the direct sum of a cyclic group of order p<sup>a</sup> and a group of order two also has a Hamilton decomposition. Single and double lifts of projected directions may occur together at every order.</p><p>In odd order a sequence of reflections controls the edges exchanged between cosets. For powers of two, two prescribed endpoint sums per cycle allow the construction to continue across an arbitrary sequence of missing orders. For prisms, disjoint paths and pairings of exposed ends route the remaining edges through four-vertex cells.</p>",
+    "subjects": [
+      {"subject": "Hamilton decompositions"},
+      {"subject": "Abelian Cayley graphs"},
+      {"subject": "Circulant graphs"},
+      {"subject": "Prime powers"},
+      {"subject": "Cartesian products of graphs"}
+    ],
+    "languages": [{"id": "eng"}],
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/zxcipo753/alspach-cyclic-prime-powers-odd-prisms",
+        "scheme": "url",
+        "relation_type": {"id": "issupplementedby"}
+      }
+    ]
+  },
+  "files": {"enabled": true, "default_preview": "main.pdf"}
+}
